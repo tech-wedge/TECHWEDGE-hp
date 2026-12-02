@@ -28,13 +28,6 @@ export const mapCard: MapCardType[] = [
   },
   {
     tag: "on-sale",
-    group: "featured",
-    title: "AI導入サポート",
-    description: "「何から始めればいいか分からない」への伴走。月1回のレクチャーから自動化の構築まで、レベルに合わせて設計します。",
-    price: "料金はお問い合わせください"
-  },
-  {
-    tag: "on-sale",
     group: "now",
     title: "交通費の自動計算",
     description: "フォーム選択式。見積書の自動作成に組み込み済み。",
