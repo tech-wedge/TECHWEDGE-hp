@@ -95,20 +95,9 @@ const columnCards = constructionColumnSlugs.map(getColumn);
       <b style="color:var(--ink)">構想中の開発順は「これが欲しい」の声で決まります</b>——遠慮なくご連絡ください。
     </p>
 
-    <!-- 大きいカードと小さいカードは別のグリッドに分ける（大きいカードが2枚の時に、空いた枠へ小さいカードが入って背の高い空のカードになるため・2026-12-02 #40） -->
     <div class="grid">
-      {mapCard.filter((card) => card.group === "featured").map((card) => (
-        <div class="card rv">
-          <span class={`tag ${card.tag}`}>{tagLabel[card.tag]}</span>
-          <h3>{card.title}</h3>
-          <p class="desc">{card.description}</p>
-          {card.price && <p class="price"><small set:html={card.price} /></p>}
-        </div>
-      ))}
-    </div>
-    <div class="grid" style="margin-top:18px">
-      {mapCard.filter((card) => card.group === "now").map((card) => (
-        <div class="card rv mini">
+      {mapCard.filter((card) => card.tag !== "plan").map((card) => (
+        <div class:list={["card", "rv", { mini: card.group !== "featured" }]}>
           <span class={`tag ${card.tag}`}>{tagLabel[card.tag]}</span>
           <h3>{card.title}</h3>
           <p class="desc">{card.description}</p>
@@ -132,7 +121,8 @@ const columnCards = constructionColumnSlugs.map(getColumn);
       </div>
     </details>
 
-    <p class="sec-lead" style="margin-top:18px">この中のどれから AI に任せるかを一緒に決め、仕組みづくりから使い方の研修、導入後の運用まで手伝うのが「AI導入サポート」です。</p>
+    <!-- 15業務の数え方の注（見回り F3・代行の決め 2026-12-07 番の表2953 の置き換え＝数は15のまま注を1行） -->
+    <p class="sec-lead" style="margin-top:12px;font-size:13px">※自動化する事務の業務は15です。マップの「AI導入サポート」は、導入を進めるための私たちのお手伝いです。</p>
 
     <div class="kenshu rv" style="margin-top:18px">
       <div>
