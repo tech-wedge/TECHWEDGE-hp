@@ -1,0 +1,275 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Footer from "./Footer.astro";
+import { formAction, lineUrl } from "../data/contact";
+import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
+
+interface Props {
+  /** 最初の画面の組み方。side＝左に一文・右に見本／stack＝一文の下に、見本を横いっぱい */
+  frame?: "side" | "stack";
+}
+const { frame = "side" } = Astro.props;
+---
+<Layout
+  title="税理士事務所向け Claude の初期設定と月々の業務の支援 | TECHWEDGE"
+  description="小規模な税理士事務所向けに、事務所ごとの Claude の初期設定と、月々ひとつずつ業務を整える支援をしています。AI が先に下ごしらえをして、職員の方が元の資料と照らし、税の判断は税理士の先生がします。初回の相談は無料です。"
+  ogTitle="税理士事務所向け Claude の初期設定と月々の支援 | TECHWEDGE"
+  ogDescription="事務所ごとに Claude を設定し、領収書の整理から、ひとつずつ業務を整えます。確かめるのは職員の方、税の判断は税理士の先生です。"
+  path="/tax"
+  service
+>
+  <link rel="stylesheet" href="/assets/tax.css" slot="head">
+
+  <div class="tax">
+    <header class="t-top">
+      <div class="t-wrap t-bar">
+        <a class="t-logo" href="/"><img src="/assets/logo-light.svg" alt="TECHWEDGE" width="168" height="28"></a>
+        <span class="t-sector">税理士事務所向け</span>
+        <a class="t-btn t-btn-line" href="#soudan">無料相談 →</a>
+      </div>
+    </header>
+
+    <main>
+      <section class={`t-hero t-hero-${frame}`}>
+        <div class="t-wrap t-hero-grid">
+          <div class="t-intro">
+            <p class="t-for">小規模な税理士事務所向け</p>
+            <h1><span>その場限りの改善ではなく、</span><span>継続できる土台作りから、</span><span>AIを使って</span><span>業務効率化できる</span><span>環境をつくります。</span></h1>
+            <ul class="t-offer">
+              <li>事務所ごとの Claude の初期設定</li>
+              <li>月々、ひとつずつ業務を整える支援</li>
+            </ul>
+            <p class="t-small">Claude（クロード）は、Anthropic 社の AI です。事務所の決まりと仕事の手順を文書にして、Claude に渡す指示として使います。</p>
+          </div>
+
+          <figure class="t-sample">
+            <figcaption>
+              <h2>領収書の整理の見本</h2>
+              <p>架空の資料です。店の名前も架空で、実在の店とは関係ありません</p>
+            </figcaption>
+            <table>
+              <thead><tr><th>日付</th><th>店</th><th class="num">金額</th><th>印</th></tr></thead>
+              <tbody>
+                {sampleRows.map((row) => (
+                  <tr class:list={{ flag: row.check }}>
+                    <td class="date">{row.date}</td>
+                    <td>{row.shop}</td>
+                    <td class="num">{row.amount}</td>
+                    <td class="mark">{row.check && <b>要確認</b>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="t-sample-key">領収書の読み取りと一覧づくりは、AI が先にします。職員の方には、印の無い行も含めて元の領収書と見比べる事と、枚数や重複などの確かめが残ります。</p>
+            <ol class="t-sample-notes">
+              <li>架空の領収書12枚を、実際に処理した一覧から4行を抜き出しました。一覧は12列あり、ここでは日付・店・金額・印の4列だけにしています。印の欄は「要確認」かどうかだけを出し、訳は下に一部を抜き出しました。</li>
+              <li>要確認の訳（出力の言葉から抜き出し）：「二重かもしれない」「払い方が書かれていない」</li>
+              <li>印が無くても、読み違いや読み落としが在り得ます。3行目は、日付が読めなかったのに、印が付いていません。</li>
+              <li>だから、一覧の行と元の領収書を見比べる手順（だれが・いつ・何を見るか）を、導入の時に事務所と一緒に決めます。</li>
+            </ol>
+          </figure>
+
+          <div class="t-act">
+            <p class="t-small">相談の時に、顧問先の資料は要りません。お使いいただく時の資料の行き先と、だれが確かめるかは、下の<a href="#shiryo">「資料の扱いと、だれが確かめるか」</a>に書いています。</p>
+            <a class="t-btn t-btn-main" href="#soudan">無料相談 →</a>
+            <p class="t-small">資料の用意は要りません。LINE でも相談できます（「税理士事務所向けのページを見ました」の一言だけで大丈夫です）。</p>
+            <a class="t-next" href="#shigoto">ほかに相談できる仕事を見る ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="t-sec t-white" id="shiryo">
+        <div class="t-wrap">
+          <h2>資料の扱いと、だれが確かめるか</h2>
+          <p class="t-lead">パソコンに Claude を設定する事と、資料が外に出ない事は別です。資料は Claude を通して提供者のサーバーに送られます。何が送られ、だれが確かめ、だれが判断するかを、分けて書きます。</p>
+
+          <div class="t-role">
+            <h3>AI に渡す物と、その行き先</h3>
+            <dl>
+              <div><dt>使うサービス</dt><dd>Claude の事業者向けの有料プラン（Team プラン）。提供者は Anthropic, PBC（アメリカ合衆国）です。</dd></div>
+              <div><dt>学習</dt><dd>提供者の事業者向け利用規約は、サービスから得た顧客のコンテンツでモデルを学習させない、と定めています（2026年11月28日に確認）。ただし、評価のボタンや不具合の報告を送った場合など、提供者が挙げている例外があります。これらを送らない設定と決まりは、始める前に事務所と一緒に確かめます。</dd></div>
+              <div><dt>保存の場所</dt><dd>提供者のデータの保存先はアメリカ合衆国です。処理は、アメリカ合衆国のほかの国で行われる事もあります。処理の一部は、提供者の委託先が行います（委託先の一覧は提供者が公表しています）。</dd></div>
+              <div><dt>保存の期間（ふだん）</dt><dd>画面に残す会話は、事務所が削除するまで保存されます。削除すると、提供者のサーバーからも30日以内に消えます。Claude のうち、パソコンの上で作業する物を Claude Code と呼びます。Claude Code のデータは、提供者の標準の条件では30日間保存されます。</dd></div>
+              <div><dt>保存の期間（例外）</dt><dd>規約に違反する疑いがあると判定された会話など、ふだんより長く保存される場合があります。年の単位になる物もあります。
+                <details><summary>例外の条件と期間を見る</summary><p>提供者の利用規約（Usage Policy）に違反する疑いで自動で判定された会話は最長2年（判定の結果は最長7年）、評価・不具合の報告として送ったデータは5年保存されます。Claude Code で、提供者のサーバーの上に残して後から続けられるようにした作業は、削除するまで保存されます。Claude Code の満足度の問いの後に、会話の記録を見てよいかと聞かれて「はい」と答えた場合は、記録が最長6か月保存されます。法令への対応などのため、これより長く保存される場合もあります。</p></details>
+                <p>保存の期間は、いずれも2026年11月28日に提供者の頁で確認しました。事務所のパソコンの中に残る記録は、これとは別で、事務所で消します。</p></dd></div>
+              <div><dt>送る資料の範囲</dt><dd>仕事に要る資料だけを送ります。マイナンバー（個人番号）は入力しません。</dd></div>
+              <div><dt>本物の資料を読む前に</dt><dd>顧問先ごとに、同意の記録を確かめてから読みます。</dd></div>
+            </dl>
+            <div class="t-decide" id="kimeru">
+              <p>始める前に、事務所と一緒に決める事は、次の6つです。これが決まるまで、顧問先の本物の資料は扱いません。</p>
+              <ol>
+                <li>どの顧問先の資料から始めるか</li>
+                <li>契約の名義と、使う方の範囲</li>
+                <li>元の資料と写し、事務所のパソコンの中の記録を、いつ、だれが消すか</li>
+                <li>確かめの記録に、顧問先の情報をどこまで残すか</li>
+                <li>私たちが遠くから手伝う時に、どこまで見えるか（画面を見るだけか、写し・録画・取り出しをするか）</li>
+                <li>契約を終える時と、事故が起きた時の扱い</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="t-role" id="terasu">
+            <h3>職員の方が、元の資料と照らす所</h3>
+            <p>照らす時（たとえば会計ソフトに登録する前）と、照らし方は、導入の時に事務所と決めます。照らしていただく所は次のとおりです。</p>
+            <ul>
+              <li>一覧の行と、元の領収書。印の無い行も見ます。</li>
+              <li>元の資料の枚数と、一覧の行の数。同じ領収書が2回入っていないか。</li>
+              <li>顧問先や月の取り違え。</li>
+              <li>直した所と、だれが承認したかの記録。判断できない物は、そこで止めて税理士の先生に戻します。</li>
+            </ul>
+          </div>
+
+          <div class="t-role">
+            <h3>税理士の先生が判断する所</h3>
+            <ul>
+              <li>科目と税区分など、税の判断</li>
+              <li>顧問先の資料を、外のサービスと、手伝う私たちに渡す事について、2つを分けて確かめる事。1つは、守秘の面で顧問先の了解があるか。もう1つは、個人情報の面で、国外の提供者に渡る事も含めて、法令上の根拠があるか（顧問先への同意の紙のひな形があります。弁護士の確認は受けていません）</li>
+              <li>出来た物を顧問先に説明する前の承認</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="t-sec">
+        <div class="t-wrap">
+          <h2>職員の方の仕事は、こう変わります</h2>
+          <dl class="t-change">
+            <div><dt>AI が先にする事</dt><dd>領収書を読み取り、日付・店・金額を一覧にして、迷う物に印を付け、月ごとのフォルダに写しを分けます。</dd></div>
+            <div><dt>職員の方に残る事</dt><dd>印の無い行も含めて元の領収書と見比べる事と、枚数や重複などの確かめです。照らす所の一覧は、上の<a href="#terasu">「職員の方が、元の資料と照らす所」</a>に書いています。</dd></div>
+            <div><dt>迷った時</dt><dd>その場で止めて、税理士の先生に戻します。AI に決めさせません。</dd></div>
+          </dl>
+          <p>かかる時間は、領収書の枚数と今のやり方で変わります。最初はひとつの仕事で試し、結果を見てから、広げるかどうかを決めていただけます。</p>
+          <p>領収書の枚数と今のやり方を伺えれば、ご自身の事務所の場合を、相談の中でお話しします。</p>
+          <a class="t-btn t-btn-line" href="#soudan">自分の事務所の場合を相談で聞く →</a>
+        </div>
+      </section>
+
+      <section class="t-sec t-white" id="shigoto">
+        <div class="t-wrap">
+          <h2>相談できる仕事</h2>
+          <p class="t-lead">最初から全部をまとめて自動にする、というお約束はしていません。ひとつずつ、事務所で試してから広げます。</p>
+          <table class="t-jobs">
+            <thead><tr><th>仕事</th><th>今の状態</th><th>手伝う範囲</th><th>確定する人</th></tr></thead>
+            <tbody>
+              {jobs.map((job) => (
+                <tr>
+                  <th scope="row">{job.name}</th>
+                  <td data-label="今の状態">{job.status}</td>
+                  <td data-label="手伝う範囲">{job.help}</td>
+                  <td data-label="確定する人">{job.decide}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>引き受けない事：個々の取引の課税・非課税や、経費に入るかの判断／節税の提案／申告の代わり／資料で確かめられない増減の訳を、AI に補わせる事。</p>
+        </div>
+      </section>
+
+      <section class="t-sec">
+        <div class="t-wrap">
+          <h2>手元に残る物と、事務所にお願いする事</h2>
+          <div class="t-cols">
+            <div>
+              <h3>初期設定で残る物</h3>
+              <ul>
+                <li>事務所のパソコンの中の Claude の決まりの紙（事務所の事・決まり・呼び名の対応）</li>
+                <li>職員の方が使うパソコンの Claude の設定（その席で頼める仕事と、止める所）</li>
+                <li>顧問先への同意の紙のひな形（弁護士の確認は受けていません）</li>
+              </ul>
+            </div>
+            <div>
+              <h3>月々、仕事ごとに残る物</h3>
+              <ul>
+                <li>仕事ごとの手順</li>
+                <li>確かめと直しの記録</li>
+              </ul>
+            </div>
+            <div>
+              <h3>事務所にお願いする事</h3>
+              <ul>
+                <li>最初の設定の時間と、担当の方を1人決めていただく事</li>
+                <li>Claude の事業者向けの有料プラン（Team プラン）のご契約</li>
+                <li>始める前に決める事（上の<a href="#kimeru">「AI に渡す物と、その行き先」の最後の項目</a>）</li>
+              </ul>
+            </div>
+          </div>
+          <h3>進め方</h3>
+          <ol class="t-steps"><li>確かめる</li><li>ひとつの仕事で試す</li><li>見直す</li><li>広げる</li></ol>
+        </div>
+      </section>
+
+      <section class="t-sec t-white">
+        <div class="t-wrap">
+          <h2>費用の分け方</h2>
+          <p>費用は、初期設定・月々の支援・外のサービスの利用料（Claude のプランなど）の3つに分かれます。額は、事務所の仕事と人数を伺ってからお伝えします。</p>
+          <a class="t-btn t-btn-line" href="#soudan">自分の事務所の場合を相談で聞く →</a>
+          <h3 class="t-faq-head">よくある質問</h3>
+          <dl class="t-faq">
+            <div><dt>今の会計ソフトのままで使えますか。</dt><dd>登録の支援は、マネーフォワードで通しています。ほかの会計ソフトは、ご相談の時に伺います。</dd></div>
+            <div><dt>顧問先への説明の紙はありますか。</dt><dd>同意書とお知らせのひな形があります。弁護士の確認は受けていませんので、事務所で確かめてからお使いください。</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="t-sec">
+        <div class="t-wrap">
+          <h2>だれがやっているか</h2>
+          <p class="t-lead">TECHWEDGE は、大阪の内装系金物の施工会社の中から生まれました。中芝・陰山・三富の3人で対応します。自分の会社の事務で、領収書の整理や月ごとの数字の整理に AI を使ってきました。</p>
+          <ul class="t-people">
+            <li><b>中芝 悠太</b><span>営業／現場代表</span></li>
+            <li><b>陰山</b><span>エンジニア</span><p>導入するAIサービスやシステムの技術面を検討し、設計・開発を担当します。</p></li>
+            <li><b>三富</b><span>AIのプロ</span><p>AI処理の実装担当。Claude APIを使った自動化の中身を組みます。</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="t-sec t-white" id="soudan">
+        <div class="t-wrap t-contact">
+          <div>
+            <h2>まずは、話を聞いてみてください</h2>
+            <p>相談は無料です。資料の用意は要りません。2営業日以内に返信します。売り込みません。</p>
+            <div class="t-line">
+              <p>LINE でも相談できます。「税理士事務所向けのページを見ました。まず話を聞きたいです」の一言だけで大丈夫です。</p>
+              <p>顧問先のお名前・帳票・マイナンバー（個人番号）・従業員やご家族の情報・個別の案件の秘密は、LINE にも送らないでください。</p>
+              <a class="t-btn t-btn-line" href={lineUrl}>LINEで相談する</a>
+            </div>
+          </div>
+          <form class="t-form" action={taxFormReady ? formAction : undefined} method="POST" data-ready={taxFormReady ? "1" : "0"}>
+            <h3>税理士事務所からのご相談</h3>
+            <input type="hidden" name="from_page" value="tax">
+            <div class="t-hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <label class="t-field"><span>返信先のメールアドレス<i>必須</i></span><input type="email" name="email" autocomplete="email" required></label>
+            <fieldset>
+              <legend>相談したい仕事<i>必須（複数選べる）</i></legend>
+              {taxIssues.map((issue, i) => (
+                <label class="t-check"><input type="checkbox" name="issues" value={issue} required={i === 0}><span>{issue}</span></label>
+              ))}
+            </fieldset>
+            <label class="t-field"><span>お名前<small>任意</small></span><input type="text" name="name" autocomplete="name"></label>
+            <label class="t-field"><span>事務所の名前<small>任意</small></span><input type="text" name="company" autocomplete="organization"></label>
+            <label class="t-field"><span>ひとこと<small>任意</small></span><textarea name="message" rows="3" placeholder="例：まず話を聞きたいです"></textarea></label>
+            <p class="t-caution">顧問先のお名前・帳票・マイナンバー（個人番号）・従業員やご家族の情報・個別の案件の秘密は、ここに書かないでください。</p>
+            <p class="t-small">いただいた連絡先は、このご相談への返信と、日取りの調整に使います。くわしくは<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
+            <p class="t-small">相談を送っても、お申し込みにはなりません。</p>
+            <button class="t-btn t-btn-main" type="submit">相談を送る →</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <Footer />
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>(".t-form");
+    if (form) {
+      // 「相談したい仕事」は1つ以上。どれかに印が付いたら、1つ目の必須を外す
+      const boxes = [...form.querySelectorAll<HTMLInputElement>('input[name="issues"]')];
+      const sync = () => { boxes[0].required = !boxes.some((box) => box.checked); };
+      boxes.forEach((box) => box.addEventListener("change", sync));
+      sync();
+      // 受け口の準備ができるまでは送らない（src/data/tax.ts の taxFormReady）
+      form.addEventListener("submit", (event) => { if (form.dataset.ready !== "1") event.preventDefault(); });
+    }
+  </script>
+</Layout>

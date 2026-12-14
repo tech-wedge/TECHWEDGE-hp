@@ -6,6 +6,8 @@ interface Props {
   path: string;
   ogType?: "website" | "article";
   ogImage?: string;
+  /** 共有カードの題だけ変えたいページ用。省略すると title をそのまま使う */
+  ogTitle?: string;
   /** og:description だけ短くしたいページ用。省略すると description をそのまま使う */
   ogDescription?: string;
   /** 検索結果に出したくないページ（404・プライバシーポリシーなど） */
@@ -20,6 +22,7 @@ const {
   path,
   ogType = "website",
   ogImage = "/assets/ogp.png",
+  ogTitle = title,
   ogDescription = description,
   noindex = false,
   service = false,
@@ -73,7 +76,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <link rel="canonical" href={pageUrl}>
     <meta property="og:type" content={ogType}>
     <meta property="og:url" content={pageUrl}>
-    <meta property="og:title" content={title}>
+    <meta property="og:title" content={ogTitle}>
     <meta property="og:description" content={ogDescription}>
     <meta property="og:image" content={ogImageUrl}>
     <meta name="twitter:card" content="summary_large_image">
