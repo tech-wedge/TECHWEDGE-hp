@@ -144,13 +144,13 @@ body::before,.datum{display:none}
   .tax .t-sec h2{font-size:23px}
   .t-role dl>div,.t-change>div{grid-template-columns:1fr}
   .t-decide{padding:18px}
-  .t-jobs thead{display:none}
+  .t-jobs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .t-jobs,.t-jobs tbody,.t-jobs tr,.t-jobs th,.t-jobs td{display:block}
   .t-jobs tr{border-top:2px solid var(--head);padding:14px 0 20px}
   .t-jobs tbody th,.t-jobs td,.t-jobs td:nth-child(n){width:auto;border:0;padding:0}
   .t-jobs tbody th{font-size:18px}
   .t-jobs td{margin-top:10px}
-  .t-jobs td::before{content:attr(data-label);display:block;font-size:14px;color:var(--muted)}
+  .t-jobs td::before{content:attr(data-label) / "";display:block;font-size:14px;color:var(--muted)}
   .t-cols,.t-contact{grid-template-columns:minmax(0,1fr);gap:28px}
   .tax .t-people li{grid-template-columns:auto 1fr}
   .t-people p{grid-column:1/-1}

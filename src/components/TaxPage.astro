@@ -149,15 +149,15 @@ const { frame = "side" } = Astro.props;
         <div class="t-wrap">
           <h2>相談できる仕事</h2>
           <p class="t-lead">最初から全部をまとめて自動にする、というお約束はしていません。ひとつずつ、事務所で試してから広げます。</p>
-          <table class="t-jobs">
-            <thead><tr><th>仕事</th><th>今の状態</th><th>手伝う範囲</th><th>確定する人</th></tr></thead>
-            <tbody>
+          <table class="t-jobs" role="table">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader">仕事</th><th role="columnheader">今の状態</th><th role="columnheader">手伝う範囲</th><th role="columnheader">確定する人</th></tr></thead>
+            <tbody role="rowgroup">
               {jobs.map((job) => (
-                <tr>
-                  <th scope="row">{job.name}</th>
-                  <td data-label="今の状態">{job.status}</td>
-                  <td data-label="手伝う範囲">{job.help}</td>
-                  <td data-label="確定する人">{job.decide}</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader">{job.name}</th>
+                  <td role="cell" data-label="今の状態">{job.status}</td>
+                  <td role="cell" data-label="手伝う範囲">{job.help}</td>
+                  <td role="cell" data-label="確定する人">{job.decide}</td>
                 </tr>
               ))}
             </tbody>
@@ -235,15 +235,15 @@ const { frame = "side" } = Astro.props;
               <a class="t-btn t-btn-line" href={lineUrl}>LINEで相談する</a>
             </div>
           </div>
-          <form class="t-form" action={taxFormReady ? formAction : undefined} method="POST" data-ready={taxFormReady ? "1" : "0"}>
+          <form class="t-form" action={taxFormReady ? formAction : undefined} method="POST">
             <h3>税理士事務所からのご相談</h3>
             <input type="hidden" name="from_page" value="tax">
             <div class="t-hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <label class="t-field"><span>返信先のメールアドレス<i>必須</i></span><input type="email" name="email" autocomplete="email" required></label>
             <fieldset>
               <legend>相談したい仕事<i>必須（複数選べる）</i></legend>
-              {taxIssues.map((issue, i) => (
-                <label class="t-check"><input type="checkbox" name="issues" value={issue} required={i === 0}><span>{issue}</span></label>
+              {taxIssues.map((issue) => (
+                <label class="t-check"><input type="checkbox" name="issues" value={issue}><span>{issue}</span></label>
               ))}
             </fieldset>
             <label class="t-field"><span>お名前<small>任意</small></span><input type="text" name="name" autocomplete="name"></label>
@@ -252,7 +252,7 @@ const { frame = "side" } = Astro.props;
             <p class="t-caution">顧問先のお名前・帳票・マイナンバー（個人番号）・従業員やご家族の情報・個別の案件の秘密は、ここに書かないでください。</p>
             <p class="t-small">いただいた連絡先は、このご相談への返信と、日取りの調整に使います。くわしくは<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
             <p class="t-small">相談を送っても、お申し込みにはなりません。</p>
-            <button class="t-btn t-btn-main" type="submit">相談を送る →</button>
+            <button class="t-btn t-btn-main" type={taxFormReady ? "submit" : "button"}>相談を送る →</button>
           </form>
         </div>
       </section>
@@ -263,13 +263,11 @@ const { frame = "side" } = Astro.props;
   <script>
     const form = document.querySelector<HTMLFormElement>(".t-form");
     if (form) {
-      // 「相談したい仕事」は1つ以上。どれかに印が付いたら、1つ目の必須を外す
+      // 「相談したい仕事」は1つ以上。HTML の required は1つの箱にしか効かないので、印が1つも無い間だけ1つ目に付ける
       const boxes = [...form.querySelectorAll<HTMLInputElement>('input[name="issues"]')];
       const sync = () => { boxes[0].required = !boxes.some((box) => box.checked); };
       boxes.forEach((box) => box.addEventListener("change", sync));
       sync();
-      // 受け口の準備ができるまでは送らない（src/data/tax.ts の taxFormReady）
-      form.addEventListener("submit", (event) => { if (form.dataset.ready !== "1") event.preventDefault(); });
     }
   </script>
 </Layout>
