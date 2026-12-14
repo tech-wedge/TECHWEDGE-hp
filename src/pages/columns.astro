@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { cardTitleOf, columnCategories, columnsIn } from "../data/columns";
+import { cardTitleOf, columnCategories, columnsIn, publishedLabelOf } from "../data/columns";
 ---
 <Layout
   title="コラム一覧 — 建設業の事務作業を、AIでどう効率化するか。 | TECHWEDGE"
@@ -38,6 +38,7 @@ import { cardTitleOf, columnCategories, columnsIn } from "../data/columns";
             {column.badge && <span class="tag on-sale">{column.badge}</span>}
             <h3><a href={`/${column.slug}`} style="color:inherit">{cardTitleOf(column)}</a></h3>
             {column.excerpt && <p class="desc">{column.excerpt}</p>}
+            <p class="card-date">公開日 <time datetime={column.published}>{publishedLabelOf(column)}</time></p>
           </div>
         ))}
       </div>
