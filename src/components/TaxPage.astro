@@ -275,6 +275,8 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
     /* 色・文字・余白は既存の tax.css の値を使う。図の文字は縮小しない。 */
     .t-hero-stack h1 { font-size: 32px; }
     .t-hero-stack .t-act { background: none; border: 0; padding: 0; }
+    /* パソコンの幅も、頭の並びはスマホと同じ1列（見出し→売る物→Claude の説明→ボタンと添えの1行→見本）。社長の差し戻し2回目（番の表3331） */
+    .t-hero-stack .t-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "act" "sample"; }
     /* 見本＝領収書1枚と一覧の1行を1組に。広い画面は横（左に領収書）、スマホは縦（上に領収書） */
     .t-pairs { padding: 22px; }
     .t-pairs-head, .t-pair { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
