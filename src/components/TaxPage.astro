@@ -35,11 +35,11 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
               <li>事務所ごとの Claude の初期設定</li>
               <li>月々、ひとつずつ業務を整える支援</li>
             </ul>
-            <p class="t-small">Claude（クロード）は、Anthropic 社の AI です。</p>
+            <p class="t-small">Claude（クロード）は、<span class="t-nowrap">Anthropic 社の AI です。</span></p>
           </div>
           <div class="t-act">
             <a class="t-btn t-btn-main" href="#soudan">無料相談 →</a>
-            <p class="t-small">資料の用意は要りません。LINE でも相談できます。</p>
+            <p class="t-small">資料の用意は要りません。<span class="t-nowrap">LINE でも相談できます。</span></p>
           </div>
           <figure class="t-sample">
             <figcaption><h2>領収書の整理の見本</h2><p>（架空の資料です。店の名前も架空で、実在の店とは関係ありません）</p></figcaption>
@@ -60,7 +60,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
                       <span class="date">{row.date}</span><span class="shop">{row.shop}</span><span class="num">{row.amount}</span>
                       <span class="mark">{row.check ? <b>要確認</b> : index === 2 ? <span class="t-unmarked" aria-hidden="true"></span> : null}</span>
                     </div>
-                    {index === 1 && <p class="t-callout">二重かもしれない</p>}
+                    {index === 1 && <p class="t-callout"><span class="t-nowrap">二重かもしれない。</span><span class="t-nowrap">登録番号は2枚で違う</span></p>}
                     {index === 2 && <p class="t-callout t-callout-unmarked">印が無くても、読み違いは在り得ます</p>}
                     {index === 3 && <p class="t-callout">払い方が書かれていない</p>}
                   </div>
@@ -70,7 +70,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
             <p class="t-sample-key">読み取りと一覧づくりは AI が先にします。職員の方は、印の無い行も元の領収書と見比べ、枚数や重複なども確かめます。</p>
             <details class="t-fold"><summary>くわしく見る（見本について）</summary><div class="t-fold-body"><ol class="t-sample-notes">
               <li>架空の領収書12枚を、実際に処理した一覧から4行を抜き出しました。一覧は12列あり、ここでは日付・店・金額・印の4列だけにしています。印の欄は「要確認」かどうかだけを出し、訳は下に一部を抜き出しました。</li>
-              <li>要確認の訳（出力の言葉から抜き出し）：「二重かもしれない」「払い方が書かれていない」</li>
+              <li>要確認の訳（出力の言葉から抜き出し）：「二重かもしれない。登録番号は2枚で違う」「払い方が書かれていない」</li>
               <li>印が無くても、読み違いや読み落としが在り得ます。3行目は、日付が読めなかったのに、印が付いていません。</li>
               <li>だから、一覧の行と元の領収書を見比べる手順（だれが・いつ・何を見るか）を、導入の時に事務所と一緒に決めます。</li>
             </ol></div></details>
