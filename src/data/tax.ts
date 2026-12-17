@@ -4,10 +4,10 @@
 export const taxFormReady = false;
 
 export const sampleRows = [
-  { date: "10/15", shop: "ガソリンスタンド なにわ", amount: "5,650", check: false },
-  { date: "10/15", shop: "ガソリンスタンド なにわ", amount: "5,650", check: true },
-  { date: "日付不明", shop: "雑貨のひだまり", amount: "1,650", check: false },
-  { date: "10/25", shop: "印刷のあおぞら", amount: "3,300", check: true },
+  { date: "10/15", shop: "ガソリンスタンド なにわ", amount: "5,650", check: false, img: "/tax/receipt_007.png" },
+  { date: "10/15", shop: "ガソリンスタンド なにわ", amount: "5,650", check: true, img: "/tax/receipt_008.png" },
+  { date: "日付不明", shop: "雑貨のひだまり", amount: "1,650", check: false, img: "/tax/receipt_011.png" },
+  { date: "10/25", shop: "印刷のあおぞら", amount: "3,300", check: true, img: "/tax/receipt_012.png" },
 ];
 
 export const jobs = [

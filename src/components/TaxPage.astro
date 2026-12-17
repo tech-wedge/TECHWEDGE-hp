@@ -43,34 +43,29 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
           </div>
           <figure class="t-sample">
             <figcaption><h2>領収書の整理の見本</h2><p>（架空の資料です。店の名前も架空で、実在の店とは関係ありません）</p></figcaption>
-            <div class="t-sample-pair">
-              <div class="t-receipts">
+            <div class="t-pairs">
+              <!-- 見本は「領収書1枚」と「その1枚から出た一覧の1行」を1組にして4組（社長の設計 §15 末尾・2026-12-17）。字は v6 のまま -->
+              <div class="t-pairs-head">
                 <p class="t-sample-label">入れた領収書の一部</p>
-                <div class="t-receipt-grid"><img src="/tax/receipt_007.png" alt="架空の領収書（ガソリンスタンド なにわ）" width="440" height="631" loading="lazy">
-<img src="/tax/receipt_008.png" alt="架空の領収書（ガソリンスタンド なにわ）" width="440" height="631" loading="lazy">
-<img src="/tax/receipt_011.png" alt="架空の領収書（雑貨のひだまり）" width="440" height="631" loading="lazy">
-<img src="/tax/receipt_012.png" alt="架空の領収書（印刷のあおぞら）" width="440" height="631" loading="lazy"></div>
+                <div>
+                  <p class="t-sample-label">12枚を処理した一覧から4行を抜き出し</p>
+                  <div class="t-row t-row-head"><span>日付</span><span>店</span><span class="num">金額</span><span class="mark">印</span></div>
+                </div>
               </div>
-              <div class="t-output">
-                <p class="t-sample-label">12枚を処理した一覧から4行を抜き出し</p>
-                <table>
-                  <colgroup><col class="t-col-date"><col class="t-col-shop"><col class="t-col-amount"><col class="t-col-mark"></colgroup>
-                  <thead><tr><th>日付</th><th>店</th><th class="num">金額</th><th>印</th></tr></thead>
-                  <tbody>
-                    {sampleRows.map((row, index) => (
-                      <tr class:list={{ flag: row.check }}>
-                        <td class="date">{row.date}</td><td>{row.shop}</td><td class="num">{row.amount}</td>
-                        <td class="mark">
-                          {row.check && <b>要確認</b>}
-                          {index === 1 && <p class="t-callout">二重かもしれない</p>}
-                          {index === 2 && <><span class="t-unmarked" aria-hidden="true"></span><p class="t-callout t-callout-unmarked">印が無くても、読み違いは在り得ます</p></>}
-                          {index === 3 && <p class="t-callout">払い方が書かれていない</p>}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              {sampleRows.map((row, index) => (
+                <div class:list={["t-pair", { flag: row.check }]}>
+                  <div class="t-receipt-crop"><img src={row.img} alt={`架空の領収書（${row.shop}）`} width="440" height="631" loading="lazy"></div>
+                  <div class="t-pair-out">
+                    <div class="t-row">
+                      <span class="date">{row.date}</span><span class="shop">{row.shop}</span><span class="num">{row.amount}</span>
+                      <span class="mark">{row.check ? <b>要確認</b> : index === 2 ? <span class="t-unmarked" aria-hidden="true"></span> : null}</span>
+                    </div>
+                    {index === 1 && <p class="t-callout">二重かもしれない</p>}
+                    {index === 2 && <p class="t-callout t-callout-unmarked">印が無くても、読み違いは在り得ます</p>}
+                    {index === 3 && <p class="t-callout">払い方が書かれていない</p>}
+                  </div>
+                </div>
+              ))}
             </div>
             <p class="t-sample-key">読み取りと一覧づくりは AI が先にします。職員の方は、印の無い行も元の領収書と見比べ、枚数や重複なども確かめます。</p>
             <details class="t-fold"><summary>くわしく見る（見本について）</summary><div class="t-fold-body"><ol class="t-sample-notes">
@@ -113,7 +108,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
       <section class="t-sec" id="shiryo">
         <div class="t-wrap">
           <h2>資料は、Claude を通して提供者のサーバーに送られます</h2>
-          <div class="t-diagram t-flow" id="diagram-2"><div class="t-node"><h3>事務所のパソコン</h3><ul><li>仕事に要る資料だけ</li><li>マイナンバーは入れない</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>Claude（事業者向けの Team プラン）</h3><ul><li>提供者：Anthropic, PBC</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>提供者のサーバー</h3><ul><li>保存先：アメリカ合衆国</li><li>学習に使わない定め（例外あり）</li><li>2026年11月28日に提供者の頁で確認</li></ul></div></div>
+          <div class="t-diagram t-flow" id="diagram-2"><div class="t-node"><h3>事務所のパソコン</h3><ul><li>仕事に要る資料だけ</li><li>マイナンバーは入れない</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>Claude（事業者向けの <span class="t-nowrap">Team プラン</span>）</h3><ul><li>提供者：Anthropic, PBC</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>提供者のサーバー</h3><ul><li>保存先：アメリカ合衆国</li><li>学習に使わない定め（例外あり）</li><li>2026年11月28日に提供者の頁で確認</li></ul></div></div>
           <p>何を送らない設定にするかと、6つの決め事は、始める前に事務所と一緒に決めます。決まるまで、顧問先の本物の資料は扱いません。顧問先ごとに、同意の記録を確かめてから読みます。</p>
           <details class="t-fold"><summary>くわしく見る（学習と保存の場所）</summary><div class="t-fold-body"><dl><div><dt>学習</dt><dd>提供者の事業者向け利用規約は、サービスから得た顧客のコンテンツでモデルを学習させない、と定めています（2026年11月28日に確認）。ただし、評価のボタンや不具合の報告を送った場合など、提供者が挙げている例外があります。これらを送らない設定と決まりは、始める前に事務所と一緒に確かめます。</dd></div><div><dt>保存の場所</dt><dd>提供者のデータの保存先はアメリカ合衆国です。処理は、アメリカ合衆国のほかの国で行われる事もあります。処理の一部は、提供者の委託先が行います（委託先の一覧は提供者が公表しています）。</dd></div></dl></div></details>
           <details class="t-fold"><summary>くわしく見る（保存の期間）</summary><div class="t-fold-body"><dl><div><dt>保存の期間（ふだん）</dt><dd>画面に残す会話は、事務所が削除するまで保存されます。削除すると、提供者のサーバーからも30日以内に消えます。Claude のうち、パソコンの上で作業する物を Claude Code と呼びます。Claude Code のデータは、提供者の標準の条件では30日間保存されます。</dd></div><div><dt>保存の期間（例外）</dt><dd>規約に違反する疑いがあると判定された会話など、ふだんより長く保存される場合があります。年の単位になる物もあります。
@@ -280,17 +275,23 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
     /* 色・文字・余白は既存の tax.css の値を使う。図の文字は縮小しない。 */
     .t-hero-stack h1 { font-size: 32px; }
     .t-hero-stack .t-act { background: none; border: 0; padding: 0; }
-    .t-sample-pair { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 28px; padding: 22px; }
+    /* 見本＝領収書1枚と一覧の1行を1組に。広い画面は横（左に領収書）、スマホは縦（上に領収書） */
+    .t-pairs { padding: 22px; }
+    .t-pairs-head, .t-pair { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .t-pair { padding: 18px 0; border-top: 1px solid var(--line); }
+    .t-pair.flag .t-row { background: var(--warn-bg); }
     .t-sample-label { font-weight: 700; margin-bottom: 14px; }
-    .t-receipt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
-    .t-receipt-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-    .t-output { min-width: 0; }
-    .t-output table { table-layout: fixed; }
-    .t-col-date { width: 17%; } .t-col-shop { width: 28%; } .t-col-amount { width: 19%; } .t-col-mark { width: 36%; }
-    .t-output :is(th, td):first-child { padding-left: 4px; }
-    .t-output :is(th, td):last-child { padding-right: 4px; }
-    .t-output :is(th, td) { padding-inline: 4px; vertical-align: top; }
-    .t-output .date, .t-output .mark { white-space: normal; overflow-wrap: anywhere; }
+    /* 領収書の画は、題から払い方の行の下まで（元の画の上 300/631）を見せ、下の空白は部品の側で切る。4枚とも同じ高さ */
+    .t-receipt-crop { aspect-ratio: 440 / 300; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+    .t-receipt-crop img { display: block; width: 100%; height: auto; }
+    .t-pair-out { min-width: 0; }
+    .t-row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 3.8em 4em; gap: 8px; align-items: start; padding: 10px 6px; border-bottom: 1px solid var(--line); line-height: 1.6; }
+    .t-row-head { color: var(--muted); padding-block: 6px; }
+    .t-row .num { text-align: right; }
+    .t-row .mark { text-align: center; }
+    .t-sample .t-row .date { width: auto; white-space: nowrap; }
+    .t-row .shop, .t-sample h2, .t-node h3, .tax :is(h2, h3) { word-break: auto-phrase; }
+    .t-nowrap { white-space: nowrap; }
     .t-callout { position: relative; margin-top: 10px; border: 1px solid var(--warn); background: var(--surface); color: var(--warn); padding: 8px; font-size: 16px; line-height: 1.6; }
     .t-callout::before { content: ""; position: absolute; top: -6px; left: 14px; width: 10px; height: 10px; background: var(--surface); border-top: 1px solid currentColor; border-left: 1px solid currentColor; transform: rotate(45deg); }
     .t-unmarked { display: block; width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; }
@@ -318,9 +319,13 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
     .tax .t-costs li { margin: 0; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); }
     @media (max-width: 860px) {
       .t-hero-stack h1 { font-size: 24px; }
-      .t-sample-pair { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+      .t-pairs { padding: 16px; }
+      .t-pairs-head, .t-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .t-sample > .t-fold { margin-inline: 16px; }
-      .t-output .mark b { padding-inline: 3px; }
+      /* スマホは店の名前を1段目に1行で置き、2段目に日付・金額・印（店の名前を語の途中で折らない） */
+      .t-row { grid-template-columns: 4.2em minmax(0, 1fr) 3.8em 4em; grid-template-areas: "shop shop shop shop" "date . num mark"; gap: 2px 6px; padding-inline: 4px; }
+      .t-row > :nth-child(1) { grid-area: date; } .t-row > :nth-child(2) { grid-area: shop; } .t-row > :nth-child(3) { grid-area: num; } .t-row > :nth-child(4) { grid-area: mark; }
+      .t-row .mark b { padding-inline: 3px; }
       .t-callout { padding: 4px; }
       .t-flow, .t-flow-four, .t-work-grid { grid-template-columns: minmax(0, 1fr); }
       .t-arrow { justify-self: center; transform: rotate(90deg); }
