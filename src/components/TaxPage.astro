@@ -42,13 +42,18 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
             <p class="t-small">資料の用意は要りません。<span class="t-nowrap">LINE でも相談できます。</span></p>
           </div>
           <figure class="t-sample">
-            <figcaption><h2>領収書の整理の見本</h2><p>（架空の資料です。店の名前も架空で、実在の店とは関係ありません）</p></figcaption>
+            <figcaption>
+              <h2>領収書の整理の見本</h2>
+              <p class="t-sample-lead">領収書を入れると、AI が日付・店・金額を読み取って一覧にし、確かめてほしい行に「要確認」の印を付けます。</p>
+              <p class="t-sample-lead t-sample-lead-strong">今まで1枚ずつ打ち込んでいた所は、AI が先に一覧にします。職員の方に残るのは、その一覧を元の領収書と見比べる確かめです。</p>
+              <p class="t-small">架空の資料です。店の名前も架空で、実在の店とは関係ありません。</p>
+            </figcaption>
             <div class="t-pairs">
-              <!-- 見本は「領収書1枚」と「その1枚から出た一覧の1行」を1組にして4組（社長の設計 §15 末尾・2026-12-17）。字は v6 のまま -->
+              <!-- 見本は「領収書1枚」と「その1枚から出た一覧の1行」を1組にして4組（社長の設計 §15 末尾・2026-12-17）。字は確定コピー v7（2026-12-19） -->
               <div class="t-pairs-head">
-                <p class="t-sample-label">入れた領収書の一部</p>
+                <p class="t-sample-label">AI に入れた領収書（12枚のうち4枚）</p>
                 <div>
-                  <p class="t-sample-label">12枚を処理した一覧から4行を抜き出し</p>
+                  <p class="t-sample-label">AI が作った一覧（12行のうち4行）</p>
                   <div class="t-row t-row-head"><span>日付</span><span>店</span><span class="num">金額</span><span class="mark">印</span></div>
                 </div>
               </div>
@@ -58,20 +63,19 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
                   <div class="t-pair-out">
                     <div class="t-row">
                       <span class="date">{row.date}</span><span class="shop">{row.shop}</span><span class="num">{row.amount}</span>
-                      <span class="mark">{row.check ? <b>要確認</b> : index === 2 ? <span class="t-unmarked" aria-hidden="true"></span> : null}</span>
+                      <span class="mark">{row.check ? <b>要確認</b> : null}</span>
                     </div>
-                    {index === 1 && <p class="t-callout"><span class="t-nowrap">二重かもしれない。</span><span class="t-nowrap">登録番号は2枚で違う</span></p>}
-                    {index === 2 && <p class="t-callout t-callout-unmarked">印が無くても、読み違いは在り得ます</p>}
-                    {index === 3 && <p class="t-callout">払い方が書かれていない</p>}
+                    {index === 1 && <p class="t-callout">上の行と、日付・店・金額が同じです。二重に入れていないかを確かめる印です（インボイスの登録番号は2枚で違います）。</p>}
+                    {index === 3 && <p class="t-callout">払い方（現金・カードなど）が書かれていません。何で払ったかを確かめる印です。</p>}
                   </div>
                 </div>
               ))}
             </div>
-            <p class="t-sample-key">読み取りと一覧づくりは AI が先にします。職員の方は、印の無い行も元の領収書と見比べ、枚数や重複なども確かめます。</p>
+            <p class="t-sample-key">職員の方は、印の無い行も元の領収書と見比べます。印が無くても、AI が読み違えている事があるからです。枚数と重複も確かめます。</p>
             <details class="t-fold"><summary>くわしく見る（見本について）</summary><div class="t-fold-body"><ol class="t-sample-notes">
-              <li>架空の領収書12枚を、実際に処理した一覧から4行を抜き出しました。一覧は12列あり、ここでは日付・店・金額・印の4列だけにしています。印の欄は「要確認」かどうかだけを出し、訳は下に一部を抜き出しました。</li>
-              <li>要確認の訳（出力の言葉から抜き出し）：「二重かもしれない。登録番号は2枚で違う」「払い方が書かれていない」</li>
-              <li>印が無くても、読み違いや読み落としが在り得ます。3行目は、日付が読めなかったのに、印が付いていません。</li>
+              <li>架空の領収書12枚を AI に通して出来た一覧から、4行を抜き出しました。一覧は12列あり、ここでは日付・店・金額・印の4列だけにしています。</li>
+              <li>要確認の訳（一覧に AI が書いた言葉のまま）：「二重かもしれない。登録番号は2枚で違う」「払い方が書かれていない」</li>
+              <li>3行目は、日付が読めなかったのに、印が付いていません。印が無くても、読み違いや読み落としは在り得ます。</li>
               <li>だから、一覧の行と元の領収書を見比べる手順（だれが・いつ・何を見るか）を、導入の時に事務所と一緒に決めます。</li>
             </ol></div></details>
           </figure>
@@ -80,7 +84,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
       <section class="t-sec t-white" id="yakuwari">
         <div class="t-wrap">
           <h2>AI・職員の方・税理士の先生で、持つ所を分けます</h2>
-          <div class="t-diagram t-flow" id="diagram-1"><div class="t-node"><h3>AI が先にする</h3><ul><li>読み取り</li><li>一覧にする</li><li>迷う物に印</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>職員の方が照らす</h3><ul><li>元の資料と見比べる</li><li>枚数と重複</li><li>顧問先と月の取り違え</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>税理士の先生が判断する</h3><ul><li>科目と税区分</li><li>顧問先への説明の前の承認</li></ul></div></div>
+          <div class="t-diagram t-flow" id="diagram-1"><div class="t-node"><h3>AI が先にする</h3><ul><li>読み取り</li><li>一覧にする</li><li>迷う物に印</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>職員の方が確かめる</h3><ul><li>元の資料と見比べる</li><li>枚数と重複</li><li>顧問先と月の取り違え</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>税理士の先生が判断する</h3><ul><li>科目と税区分</li><li>顧問先に説明する前の承認</li></ul></div></div>
           <p>職員の方が判断に迷った物は、その場で止めて税理士の先生に戻します。AI に決めさせません。</p>
           <p>かかる時間は、領収書の枚数と今のやり方で変わります。ご自身の事務所の場合は、相談の中でお話しします。</p>
           <a class="t-btn t-btn-line" href="#soudan">自分の事務所の場合を相談で聞く →</a>
@@ -107,9 +111,9 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
       </section>
       <section class="t-sec" id="shiryo">
         <div class="t-wrap">
-          <h2>資料は、Claude を通して提供者のサーバーに送られます</h2>
-          <div class="t-diagram t-flow" id="diagram-2"><div class="t-node"><h3>事務所のパソコン</h3><ul><li>仕事に要る資料だけ</li><li>マイナンバーは入れない</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>Claude（事業者向けの <span class="t-nowrap">Team プラン</span>）</h3><ul><li>提供者：Anthropic, PBC</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>提供者のサーバー</h3><ul><li>保存先：アメリカ合衆国</li><li>学習に使わない定め（例外あり）</li><li>2026年12月17日に提供者の頁で確認</li></ul></div></div>
-          <p>何を送らない設定にするかと、6つの決め事は、始める前に事務所と一緒に決めます。決まるまで、顧問先の本物の資料は扱いません。顧問先ごとに、同意の記録を確かめてから読みます。</p>
+          <h2>資料は、Claude を通して、提供元の Anthropic 社のサーバーに送られます</h2>
+          <div class="t-diagram t-flow" id="diagram-2"><div class="t-node"><h3>事務所のパソコン</h3><ul><li>送るのは、仕事に要る資料だけ</li><li>マイナンバーは送らない</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>Claude（事業者向けの <span class="t-nowrap">Team プラン</span>）</h3><ul><li>提供者：Anthropic, PBC</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>Anthropic 社のサーバー</h3><ul><li>保存先：アメリカ合衆国</li><li>AI の学習には使わない定め（例外あり）</li><li>Anthropic 社の頁で確認（2026年12月17日）</li></ul></div></div>
+          <p>何を送らない設定にするかと、下の「始める前に決める6つ」は、始める前に事務所と一緒に決めます。決まるまで、顧問先の本物の資料は扱いません。読む前に、顧問先ごとの同意の記録も確かめます。</p>
           <details class="t-fold"><summary>くわしく見る（学習と保存の場所）</summary><div class="t-fold-body"><dl><div><dt>学習</dt><dd>提供者の事業者向け利用規約は、サービスから得た顧客のコンテンツでモデルを学習させない、と定めています（2026年12月17日に確認）。ただし、評価のボタンや不具合の報告を送った場合など、提供者が挙げている例外があります。これらを送らない設定と決まりは、始める前に事務所と一緒に確かめます。</dd></div><div><dt>保存の場所</dt><dd>提供者のデータの保存先はアメリカ合衆国です。処理は、アメリカ合衆国のほかの国で行われる事もあります。処理の一部は、提供者の委託先が行います（委託先の一覧は提供者が公表しています）。</dd></div></dl></div></details>
           <details class="t-fold"><summary>くわしく見る（保存の期間）</summary><div class="t-fold-body"><dl><div><dt>保存の期間（ふだん）</dt><dd>画面に残す会話は、事務所が削除するまで保存されます。削除すると、提供者のサーバーからも30日以内に消えます。Claude のうち、パソコンの上で作業する物を Claude Code と呼びます。Claude Code のデータは、提供者の標準の条件では30日間保存されます。</dd></div><div><dt>保存の期間（例外）</dt><dd>規約に違反する疑いがあると判定された会話など、ふだんより長く保存される場合があります。年の単位になる物もあります。
                 <p>提供者の利用規約（Usage Policy）に違反する疑いで自動で判定された会話は最長2年（判定の結果は最長7年）、評価・不具合の報告として送ったデータは5年保存されます。Claude Code で、提供者のサーバーの上に残して後から続けられるようにした作業は、削除するまで保存されます。Claude Code の満足度の問いの後に、会話の記録を見てよいかと聞かれて「はい」と答えた場合は、記録が最長6か月保存されます。法令への対応などのため、これより長く保存される場合もあります。</p>
@@ -133,21 +137,21 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
           <div class="t-diagram t-work-grid" id="diagram-3">
             <div class="t-work"><h3>領収書の整理</h3><p class="t-status">提供しています</p><p>読み取り・一覧・迷う物への印・月ごとの写しの仕分け</p></div>
 <div class="t-work"><h3>会計ソフトへの登録支援</h3><p class="t-status">提供しています（マネーフォワード）</p><p>仕訳の登録と領収書の添付まで。事務所が確かめて承認した内容を、事務所の方の指示で Claude が登録します。登録の前にも Claude が確かめます</p></div>
-<div class="t-work"><h3>請求書と入出金の照合</h3><p class="t-status t-status-consult">ご相談に乗れます</p><p>照らす条件を一緒に考えます</p></div>
+<div class="t-work"><h3>請求書と入出金の照合</h3><p class="t-status t-status-consult">ご相談に乗れます</p><p>何と何を突き合わせるかを、一緒に決めます</p></div>
 <div class="t-work"><h3>月次の数字の整理と説明の下書き</h3><p class="t-status t-status-consult">ご相談に乗れます</p><p>月ごとの数字の並べ方と、前の月との比べ方を一緒に考えます</p></div>
           </div>
           <p>最初から全部を自動にする、というお約束はしていません。ひとつの仕事で試し、結果を見てから、広げるかどうかを事務所に決めていただきます。</p>
-          <p>引き受けない事：税の判断／節税の提案／申告の代わり／資料で確かめられない増減の訳を AI に補わせる事。</p>
+          <p>引き受けない事：税の判断／節税の提案／申告の代わり／資料で確かめられない増減の理由を、AI に作らせる事。</p>
           <details class="t-fold"><summary>くわしく見る（仕事ごとに確定する人）</summary><div class="t-fold-body"><dl>{jobs.map((job) => (<div><dt>{job.name}</dt><dd>{job.decide}</dd></div>))}</dl></div></details>
         </div>
       </section>
       <section class="t-sec">
         <div class="t-wrap">
           <h2>ひとつの仕事から始めます</h2>
-          <div class="t-diagram t-flow t-flow-four" id="diagram-4"><div class="t-node"><p>確かめる</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>ひとつの仕事で試す</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>見直す</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>広げる</p></div></div>
+          <div class="t-diagram t-flow t-flow-four" id="diagram-4"><div class="t-node"><p>始める前の6つを決める</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>ひとつの仕事で試す</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>見直す</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>広げる</p></div></div>
           <h3>手元に残る物</h3>
           <ul>
-            <li>事務所のパソコンの中の、Claude に渡す決まりの文書</li>
+            <li>事務所のパソコンの中の、Claude に読ませる事務所の決まりの文書</li>
             <li>仕事ごとの手順と、確かめと直しの記録</li>
             <li>顧問先への同意の紙のひな形（弁護士の確認は受けていません）</li>
           </ul>
@@ -296,8 +300,9 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
     .t-nowrap { white-space: nowrap; }
     .t-callout { position: relative; margin-top: 10px; border: 1px solid var(--warn); background: var(--surface); color: var(--warn); padding: 8px; font-size: 16px; line-height: 1.6; }
     .t-callout::before { content: ""; position: absolute; top: -6px; left: 14px; width: 10px; height: 10px; background: var(--surface); border-top: 1px solid currentColor; border-left: 1px solid currentColor; transform: rotate(45deg); }
-    .t-unmarked { display: block; width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; }
-    .t-callout-unmarked { color: var(--accent); border-color: var(--accent); }
+    /* 見本は画より先に「何をしているか」と「職員に何が残るか」を平らな字で（悠太の差し戻し 12-19・確定コピー v7） */
+    .t-sample-lead { font-size: 18px; line-height: 1.8; margin-top: 10px; max-width: 820px; }
+    .t-sample-lead-strong { font-weight: 700; }
     .t-sample > .t-fold { margin: 18px 22px 22px; }
     .t-hero-stack .t-sample-notes { columns: auto; }
     .t-fold { border-top: 1px solid var(--line); margin-top: 28px; }
