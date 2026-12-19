@@ -71,7 +71,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
                 </div>
               ))}
             </div>
-            <p class="t-sample-key">職員の方は、印の無い行も元の領収書と見比べ、違う所を直します。上の3行目のように、日付が読めていなくても印が付かない事があるからです。枚数と重複も確かめます。</p>
+            <p class="t-sample-key"><span class="t-key-lead">職員の方は、印の無い行も元の領収書と見比べ、違う所を直します。</span>上の3行目のように、日付が読めていなくても印が付かない事があるからです。枚数と重複も確かめます。</p>
               <p class="t-small t-sample-note">架空の資料です。店の名前も架空で、実在の店とは関係ありません。</p>
             <details class="t-fold"><summary>くわしく見る（見本について）</summary><div class="t-fold-body"><ol class="t-sample-notes">
               <li>架空の領収書12枚を AI に通して出来た一覧から、4行を抜き出しました。一覧は12列あり、ここでは日付・店・金額・印の4列だけにしています。印の欄は「要確認」かどうかだけを出し、訳は下に一部を抜き出しました。</li>
@@ -304,6 +304,8 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
     .t-sample-lead { font-size: 18px; line-height: 1.8; margin-top: 10px; max-width: 820px; }
     .t-sample-lead-strong { font-weight: 700; }
     .t-sample-note { margin: 0; padding: 8px 22px 0; }
+    /* 画の下の1行は1文目だけ太い字（社長ゲート3回目・番の表3425） */
+    .t-sample-key { font-weight: 400; } .t-key-lead { font-weight: 700; }
     .t-sample > .t-fold { margin: 18px 22px 22px; }
     .t-hero-stack .t-sample-notes { columns: auto; }
     .t-fold { border-top: 1px solid var(--line); margin-top: 28px; }
@@ -330,6 +332,20 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
       .t-pairs { padding: 16px; }
       .t-pairs-head, .t-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .t-sample > .t-fold { margin-inline: 16px; } .t-sample-note { padding-inline: 16px; }
+      /* スマホの見本の並び＝濃紺の箱→一覧の4行を1つの表（吹き出しは行のすぐ下）→画の下の1行→領収書4枚→注記→畳み。字は同じ・並びだけを CSS で替える（社長ゲート3回目・番の表3425） */
+      .t-sample { display: flex; flex-direction: column; counter-reset: kit-rcpt kit-row; }
+      .t-pairs, .t-pairs-head, .t-pairs-head > div, .t-pair { display: contents; }
+      .t-sample > figcaption { order: 1; }
+      .t-pairs-head > div > .t-sample-label { order: 2; margin: 16px 16px 8px; }
+      .t-row-head { order: 3; margin-inline: 16px; }
+      .t-pair-out { order: 4; margin-inline: 16px; }
+      .t-sample-key { order: 5; }
+      .t-pairs-head > .t-sample-label { order: 6; margin: 24px 16px 8px; }
+      .t-receipt-crop { order: 7; margin: 0 16px 12px; position: relative; }
+      .t-sample-note { order: 8; }
+      .t-sample > .t-fold { order: 9; }
+      .t-receipt-crop::before { counter-increment: kit-rcpt; content: counter(kit-rcpt); position: absolute; top: 6px; left: 6px; z-index: 1; min-width: 1.6em; padding: 0 4px; background: var(--head); color: #fff; font-weight: 700; text-align: center; line-height: 1.6; }
+      .t-pair-out .t-row .shop::before { counter-increment: kit-row; content: counter(kit-row); display: inline-block; min-width: 1.6em; margin-right: 6px; padding: 0 4px; background: var(--head); color: #fff; font-weight: 700; text-align: center; line-height: 1.6; }
       /* スマホは店の名前を1段目に1行で置き、2段目に日付・金額・印（店の名前を語の途中で折らない） */
       .t-row { grid-template-columns: 4.2em minmax(0, 1fr) 3.8em 4em; grid-template-areas: "shop shop shop shop" "date . num mark"; gap: 2px 6px; padding-inline: 4px; }
       .t-row > :nth-child(1) { grid-area: date; } .t-row > :nth-child(2) { grid-area: shop; } .t-row > :nth-child(3) { grid-area: num; } .t-row > :nth-child(4) { grid-area: mark; }
