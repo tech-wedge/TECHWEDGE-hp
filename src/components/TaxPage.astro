@@ -45,7 +45,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
             <figcaption>
               <h2>領収書の整理の見本</h2>
               <p class="t-sample-lead">領収書を入れると、AI が日付・店・金額を読み取って一覧にし、確かめてほしい行に「要確認」の印を付けます。</p>
-              <p class="t-sample-lead t-sample-lead-strong">今まで1枚ずつ打ち込んでいた所は、AI が先に一覧にします。職員の方に残るのは、その一覧を元の領収書と見比べる確かめです。</p>
+              <p class="t-sample-lead t-sample-lead-strong">今まで1枚ずつ打ち込んでいた所は、AI が先に一覧にします。職員の方には、その一覧を元の領収書と見比べ、違う所を直す仕事が残ります。</p>
               <p class="t-small">架空の資料です。店の名前も架空で、実在の店とは関係ありません。</p>
             </figcaption>
             <div class="t-pairs">
@@ -137,7 +137,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
           <div class="t-diagram t-work-grid" id="diagram-3">
             <div class="t-work"><h3>領収書の整理</h3><p class="t-status">提供しています</p><p>読み取り・一覧・迷う物への印・月ごとの写しの仕分け</p></div>
 <div class="t-work"><h3>会計ソフトへの登録支援</h3><p class="t-status">提供しています（マネーフォワード）</p><p>仕訳の登録と領収書の添付まで。事務所が確かめて承認した内容を、事務所の方の指示で Claude が登録します。登録の前にも Claude が確かめます</p></div>
-<div class="t-work"><h3>請求書と入出金の照合</h3><p class="t-status t-status-consult">ご相談に乗れます</p><p>何と何を突き合わせるかを、一緒に決めます</p></div>
+<div class="t-work"><h3>請求書と入出金の照合</h3><p class="t-status t-status-consult">ご相談に乗れます</p><p>突き合わせの条件を、一緒に考えます</p></div>
 <div class="t-work"><h3>月次の数字の整理と説明の下書き</h3><p class="t-status t-status-consult">ご相談に乗れます</p><p>月ごとの数字の並べ方と、前の月との比べ方を一緒に考えます</p></div>
           </div>
           <p>最初から全部を自動にする、というお約束はしていません。ひとつの仕事で試し、結果を見てから、広げるかどうかを事務所に決めていただきます。</p>
@@ -160,7 +160,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
               <h3>初期設定で残る物</h3>
               <ul>
                 <li>事務所のパソコンの中の Claude の決まりの紙（事務所の事・決まり・呼び名の対応）</li>
-                <li>職員の方のパソコンの Claude の設定（その方が Claude に頼める仕事と、Claude が手を止めて人に戻す所）</li>
+                <li>職員の方のパソコンの Claude の設定（そのパソコンで Claude に頼める仕事と、頼めない仕事）</li>
                 <li>顧問先への同意の紙のひな形（弁護士の確認は受けていません）</li>
               </ul>
             </div>
@@ -201,7 +201,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
           <ul class="t-people">
             <li><b>中芝 悠太</b><span>営業／現場代表</span></li>
             <li><b>陰山</b><span>エンジニア</span><p>導入するAIサービスやシステムの技術面を検討し、設計・開発を担当します。</p></li>
-            <li><b>三富</b><span>AIのプロ</span><p>AI の仕組みを作る担当です。Claude を使った自動化の中身を作ります。</p></li>
+            <li><b>三富</b><span>AIのプロ</span><p>AI の仕組みを作る担当です。Claude を仕組みにつなぐ自動化（Claude API）の中身を作ります。</p></li>
           </ul>
         </div>
       </section>
