@@ -6,12 +6,14 @@ interface Props {
 }
 
 const { current } = Astro.props;
+// 税理士向けの頁は上の案内に出さない（下の帯には残す・悠太 2026-11-21）
+const navPages = sitePages.filter((page) => page.key !== "tax");
 ---
 <header class="site">
   <nav class="nav">
     <a class="brand" href="/" data-brand></a>
     <div class="nav-links">
-    {sitePages.map((item) => (
+    {navPages.map((item) => (
       <a href={item.href} class:list={[{now: current === item.key}]}>{item.label}</a>
     ))}
       <a class:list={["nav-cta", { now: current === contactPage.key }]} href={contactPage.href}>相談 →</a>

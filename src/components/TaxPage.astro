@@ -1,0 +1,360 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Footer from "./Footer.astro";
+import { formAction, lineUrl } from "../data/contact";
+import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
+
+---
+<Layout
+  title="税理士事務所向け Claude の初期設定と月々の業務の支援 | TECHWEDGE"
+  description="小規模な税理士事務所向けに、事務所ごとの Claude の初期設定と、月々ひとつずつ業務を整える支援をしています。AI が先に下ごしらえをして、職員の方が元の資料と照らし、税の判断は税理士の先生がします。初回の相談は無料です。"
+  ogTitle="税理士事務所向け Claude の初期設定と月々の支援 | TECHWEDGE"
+  ogDescription="事務所ごとに Claude を設定し、領収書の整理から、ひとつずつ業務を整えます。確かめるのは職員の方、税の判断は税理士の先生です。"
+  path="/tax"
+  service
+>
+  <link rel="stylesheet" href="/assets/tax.css" slot="head">
+
+  <div class="tax">
+    <header class="t-top">
+      <div class="t-wrap t-bar">
+        <a class="t-logo" href="/"><img src="/assets/logo-light.svg" alt="TECHWEDGE" width="168" height="28"></a>
+        <span class="t-sector">税理士事務所向け</span>
+        <a class="t-btn t-btn-line" href="#soudan">無料相談 →</a>
+      </div>
+    </header>
+
+
+    <main>
+      <section class="t-hero t-hero-stack">
+        <div class="t-wrap t-hero-grid">
+          <div class="t-intro">
+            <p class="t-for">小規模な税理士事務所向け</p>
+            <h1><span>その場限りの改善ではなく、</span><span>継続できる土台作りから、</span><span>AIを使って</span><span>業務効率化できる</span><span>環境をつくります。</span></h1>
+            <ul class="t-offer">
+              <li>事務所ごとの Claude の初期設定</li>
+              <li>月々、ひとつずつ業務を整える支援</li>
+            </ul>
+            <p class="t-small">Claude（クロード）は、<span class="t-nowrap">Anthropic 社の AI です。</span></p>
+          </div>
+          <div class="t-act">
+            <a class="t-btn t-btn-main" href="#soudan">無料相談 →</a>
+            <p class="t-small">資料の用意は要りません。<span class="t-nowrap">LINE でも相談できます。</span></p>
+          </div>
+          <figure class="t-sample">
+            <figcaption>
+              <h2>領収書の整理の見本</h2>
+              
+              <p class="t-sample-lead t-sample-lead-strong">今まで1枚ずつ打ち込んでいた所は、AI が先に一覧にします。</p>
+              
+            </figcaption>
+            <div class="t-pairs">
+              <!-- 見本は「領収書1枚」と「その1枚から出た一覧の1行」を1組にして4組（社長の設計 §15 末尾・2026-12-17）。字は確定コピー v7（2026-12-19） -->
+              <div class="t-pairs-head">
+                <p class="t-sample-label">AI に入れた領収書（12枚のうち4枚）</p>
+                <div>
+                  <p class="t-sample-label">AI が作った一覧（4行を抜き出し）</p>
+                  <div class="t-row t-row-head"><span>日付</span><span>店</span><span class="num">金額</span><span class="mark">印</span></div>
+                </div>
+              </div>
+              {sampleRows.map((row, index) => (
+                <div class:list={["t-pair", { flag: row.check }]}>
+                  <div class="t-receipt-crop"><img src={row.img} alt={`架空の領収書（${row.shop}）`} width="440" height="631" loading="lazy"></div>
+                  <div class="t-pair-out">
+                    <div class="t-row">
+                      <span class="date">{row.date}</span><span class="shop">{row.shop}</span><span class="num">{row.amount}</span>
+                      <span class="mark">{row.check ? <b>要確認</b> : null}</span>
+                    </div>
+                    {index === 1 && <p class="t-callout">上の行と、日付・店・金額が同じです。二重に入れていないかを確かめる印です。ただ、<span class="t-nowrap">インボイスの</span>登録番号は2枚で違うので、本当に二重かは元の<span class="t-nowrap">領収書</span>で確かめます。</p>}
+                    {index === 3 && <p class="t-callout">払い方（現金・カードなど）が書かれていません。何で払ったかを確かめる印です。</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p class="t-sample-key"><span class="t-key-lead">職員の方は、印の無い行も元の領収書と見比べ、違う所を直します。</span>上の3行目のように、日付が読めていなくても印が付かない事があるからです。枚数と重複も確かめます。</p>
+              <p class="t-small t-sample-note">架空の資料です。店の名前も架空で、実在の店とは関係ありません。</p>
+            <details class="t-fold"><summary>くわしく見る（見本について）</summary><div class="t-fold-body"><ol class="t-sample-notes">
+              <li>架空の領収書12枚を AI に通して出来た一覧から、4行を抜き出しました。一覧は12列あり、ここでは日付・店・金額・印の4列だけにしています。印の欄は「要確認」かどうかだけを出し、訳は下に一部を抜き出しました。</li>
+              <li>要確認の訳（一覧に AI が書いた言葉から抜き出し）：「二重かもしれない。登録番号は2枚で違う」「払い方が書かれていない」</li>
+              <li>3行目は、日付が読めなかったのに、印が付いていません。印が無くても、読み違いや読み落としは在り得ます。</li>
+              <li>だから、一覧の行と元の領収書を見比べる手順（だれが・いつ・何を見るか）を、導入の時に事務所と一緒に決めます。</li>
+            </ol></div></details>
+          </figure>
+        </div>
+      </section>
+      <section class="t-sec t-white" id="yakuwari">
+        <div class="t-wrap">
+          <h2>AI・職員の方・税理士の先生で、受け持つ仕事を分けます</h2>
+          <div class="t-diagram t-flow" id="diagram-1"><div class="t-node"><h3>AI が先にする</h3><ul><li>読み取り</li><li>一覧にする</li><li>迷う物に印</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>職員の方が確かめる</h3><ul><li>元の資料と見比べる</li><li>枚数と重複</li><li>顧問先と月の取り違え</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>税理士の先生が判断する</h3><ul><li>科目と税区分</li><li>顧問先に説明する前の承認</li></ul></div></div>
+          <p>かかる時間は、領収書の枚数と今のやり方で変わります。ご自身の事務所の場合は、相談の中でお話しします。</p>
+          <a class="t-btn t-btn-line" href="#soudan">自分の事務所の場合を相談で聞く →</a>
+          <details class="t-fold"><summary>くわしく見る（職員の方が確かめる所と、先生が判断する所の全部）</summary><div class="t-fold-body"><p>職員の方が判断に迷った物は、その場で止めて税理士の先生に戻します。AI に決めさせません。</p><div class="t-role" id="terasu">
+            <h3>職員の方が、元の資料と見比べて確かめる所</h3>
+            <p>確かめる時（たとえば会計ソフトに登録する前）と、どう確かめるかは、導入の時に事務所と決めます。確かめていただく所は次のとおりです。</p>
+            <ul>
+              <li>一覧の行と、元の領収書。印の無い行も見ます。</li>
+              <li>元の資料の枚数と、一覧の行の数。同じ領収書が2回入っていないか。</li>
+              <li>顧問先や月の取り違え。</li>
+              <li>直した所と、だれが承認したかの記録。判断できない物は、そこで止めて税理士の先生に戻します。</li>
+            </ul>
+          </div>
+
+          <div class="t-role">
+            <h3>税理士の先生が判断する所</h3>
+            <ul>
+              <li>科目と税区分など、税の判断</li>
+              <li>顧問先の資料を、外のサービスと、手伝う私たちに渡す事について、2つを分けて確かめる事。1つは、守秘の面で顧問先の了解があるか。もう1つは、個人情報の面で、国外の提供者に渡る事も含めて、法令上の根拠があるか（顧問先への同意の紙のひな形があります。弁護士の確認は受けていません）</li>
+              <li>出来た物を顧問先に説明する前の承認</li>
+            </ul>
+          </div></div></details>
+        </div>
+      </section>
+      <section class="t-sec" id="shiryo">
+        <div class="t-wrap">
+          <h2>資料は、Claude を通して、提供元の Anthropic 社のサーバーに送られます</h2>
+          <div class="t-diagram t-flow" id="diagram-2"><div class="t-node"><h3>事務所のパソコン</h3><ul><li>送るのは、仕事に要る資料だけ</li><li>マイナンバーは送らない</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>Claude（事業者向けの <span class="t-nowrap">Team プラン</span>）</h3><ul><li>提供者：Anthropic, PBC</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>Anthropic 社のサーバー</h3><ul><li>保存先：アメリカ合衆国</li><li>AI の学習には使わない定め（例外あり）</li><li>Anthropic 社の頁で確認（2026年12月17日）</li></ul></div></div>
+          <p>何を送らない設定にするかと、下の「始める前に決める6つ」は、始める前に事務所と一緒に決めます。決まるまで、顧問先の本物の資料は扱いません。読む前に、顧問先ごとの同意の記録も確かめます。</p>
+          <details class="t-fold"><summary>くわしく見る（学習と保存の場所）</summary><div class="t-fold-body"><dl><div><dt>学習</dt><dd>提供者の事業者向け利用規約は、サービスから得た顧客のコンテンツでモデルを学習させない、と定めています（2026年12月17日に確認）。ただし、評価のボタンや不具合の報告を送った場合など、提供者が挙げている例外があります。これらを送らない設定と決まりは、始める前に事務所と一緒に確かめます。</dd></div><div><dt>保存の場所</dt><dd>提供者のデータの保存先はアメリカ合衆国です。処理は、アメリカ合衆国のほかの国で行われる事もあります。処理の一部は、提供者の委託先が行います（委託先の一覧は提供者が公表しています）。</dd></div></dl></div></details>
+          <details class="t-fold"><summary>くわしく見る（保存の期間）</summary><div class="t-fold-body"><dl><div><dt>保存の期間（ふだん）</dt><dd>画面に残す会話は、事務所が削除するまで保存されます。削除すると、提供者のサーバーからも30日以内に消えます。Claude のうち、パソコンの上で作業する物を Claude Code と呼びます。Claude Code のデータは、提供者の標準の条件では30日間保存されます。</dd></div><div><dt>保存の期間（例外）</dt><dd>規約に違反する疑いがあると判定された会話など、ふだんより長く保存される場合があります。年の単位になる物もあります。
+                <p>提供者の利用規約（Usage Policy）に違反する疑いで自動で判定された会話は最長2年（判定の結果は最長7年）、評価・不具合の報告として送ったデータは5年保存されます。Claude Code で、提供者のサーバーの上に残して後から続けられるようにした作業は、削除するまで保存されます。Claude Code の満足度の問いの後に、会話の記録を見てよいかと聞かれて「はい」と答えた場合は、記録が最長6か月保存されます。法令への対応などのため、これより長く保存される場合もあります。</p>
+                <p>保存の期間は、いずれも2026年12月17日に提供者の頁で確認しました。事務所のパソコンの中に残る記録は、これとは別で、事務所で消します。</p></dd></div></dl></div></details>
+          <details class="t-fold" id="kimeru"><summary>くわしく見る（始める前に決める6つ）</summary><div class="t-fold-body"><div class="t-decide">
+              <p>始める前に、事務所と一緒に決める事は、次の6つです。これが決まるまで、顧問先の本物の資料は扱いません。</p>
+              <ol>
+                <li>どの顧問先の資料から始めるか</li>
+                <li>契約の名義と、使う方の範囲</li>
+                <li>元の資料と写し、事務所のパソコンの中の記録を、いつ、だれが消すか</li>
+                <li>確かめの記録に、顧問先の情報をどこまで残すか</li>
+                <li>私たちが遠くから手伝う時に、どこまで見えるか（画面を見るだけか、写し・録画・取り出しをするか）</li>
+                <li>契約を終える時と、事故が起きた時の扱い</li>
+              </ol>
+            </div><dl><div><dt>本物の資料を読む前に</dt><dd>顧問先ごとに、同意の記録を確かめてから読みます。</dd></div></dl></div></details>
+        </div>
+      </section>
+      <section class="t-sec t-white" id="shigoto">
+        <div class="t-wrap">
+          <h2>相談できる仕事</h2>
+          <div class="t-diagram t-work-grid" id="diagram-3">
+            <div class="t-work"><h3>領収書の整理</h3><p class="t-status">提供しています</p><p>読み取り・一覧・迷う物への印・月ごとの写しの仕分け</p></div>
+<div class="t-work"><h3>会計ソフトへの登録支援</h3><p class="t-status">提供しています（マネーフォワード）</p><p>仕訳の登録と領収書の添付まで。事務所が確かめて承認した内容を、事務所の方の指示で Claude が登録します。登録の前にも Claude が確かめます</p></div>
+<div class="t-work"><h3>請求書と入出金の照合</h3><p class="t-status t-status-consult">ご相談に乗れます</p><p>突き合わせの条件を、一緒に考えます</p></div>
+<div class="t-work"><h3>月次の数字の整理と説明の下書き</h3><p class="t-status t-status-consult">ご相談に乗れます</p><p>月ごとの数字の並べ方と、前の月との比べ方を一緒に考えます</p></div>
+          </div>
+          <p>最初から全部を自動にする、というお約束はしていません。ひとつの仕事で試し、結果を見てから、広げるかどうかを事務所に決めていただきます。</p>
+          <p>引き受けない事：税の判断／節税の提案／申告の代わり／資料で確かめられない増減の理由を、AI に作らせる事。</p>
+          <details class="t-fold"><summary>くわしく見る（仕事ごとに確定する人）</summary><div class="t-fold-body"><dl>{jobs.map((job) => (<div><dt>{job.name}</dt><dd>{job.decide}</dd></div>))}</dl></div></details>
+        </div>
+      </section>
+      <section class="t-sec">
+        <div class="t-wrap">
+          <h2>ひとつの仕事から始めます</h2>
+          <div class="t-diagram t-flow t-flow-four" id="diagram-4"><div class="t-node"><p>始める前の6つを決める</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>ひとつの仕事で試す</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>見直す</p></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><p>広げる</p></div></div>
+          <h3>手元に残る物</h3>
+          <ul>
+            <li>事務所のパソコンの中の、Claude に読ませる事務所の決まりの文書</li>
+            <li>仕事ごとの手順と、確かめと直しの記録</li>
+            <li>顧問先への同意の紙のひな形（弁護士の確認は受けていません）</li>
+          </ul>
+          <details class="t-fold"><summary>くわしく見る（初期設定で残る物と、事務所にお願いする事の全部）</summary><div class="t-fold-body"><div class="t-cols">
+            <div>
+              <h3>初期設定で残る物</h3>
+              <ul>
+                <li>事務所のパソコンの中の Claude の決まりの紙（事務所の事・決まり・呼び名の対応）</li>
+                <li>職員の方のパソコンの Claude の設定（そのパソコンで Claude に頼める仕事と、Claude を止める所）</li>
+                <li>顧問先への同意の紙のひな形（弁護士の確認は受けていません）</li>
+              </ul>
+            </div>
+            <div>
+              <h3>月々、仕事ごとに残る物</h3>
+              <ul>
+                <li>仕事ごとの手順</li>
+                <li>確かめと直しの記録</li>
+              </ul>
+            </div>
+            <div>
+              <h3>事務所にお願いする事</h3>
+              <ul>
+                <li>最初の設定の時間と、担当の方を1人決めていただく事</li>
+                <li>Claude の事業者向けの有料プラン（Team プラン）のご契約</li>
+                <li>始める前に決める事（上の<a href="#kimeru">「始める前に決める6つ」</a>）</li>
+              </ul>
+            </div>
+          </div></div></details>
+        </div>
+      </section>
+      <section class="t-sec t-white">
+        <div class="t-wrap">
+          <h2>費用は、3つに分かれます</h2>
+          <ul class="t-costs"><li>初期設定</li><li>月々の支援</li><li>外のサービスの利用料（Claude のプランなど）</li></ul>
+          <p>額は、事務所の仕事と人数を伺ってからお伝えします。</p>
+          <a class="t-btn t-btn-line" href="#soudan">自分の事務所の場合を相談で聞く →</a>
+          <details class="t-fold"><summary>くわしく見る（よくある質問）</summary><div class="t-fold-body"><dl class="t-faq">
+            <div><dt>今の会計ソフトのままで使えますか。</dt><dd>会計ソフトへの登録の支援は、マネーフォワードで提供しています。ほかの会計ソフトは、ご相談の時に伺います。</dd></div>
+            <div><dt>顧問先への説明の紙はありますか。</dt><dd>同意書とお知らせのひな形があります。弁護士の確認は受けていませんので、事務所で確かめてからお使いください。</dd></div>
+          </dl></div></details>
+        </div>
+      </section>
+      <section class="t-sec">
+        <div class="t-wrap">
+          <h2>だれがやっているか</h2>
+          <p class="t-lead">TECHWEDGE は、大阪の内装系金物の施工会社の中から生まれました。中芝・陰山・三富の3人で対応します。自社の領収書や月ごとの数字の整理に、AI を使ってきました。</p>
+          <ul class="t-people">
+            <li><b>中芝 悠太</b><span>営業／現場代表</span></li>
+            <li><b>陰山</b><span>エンジニア</span><p>導入するAIサービスやシステムの技術面を検討し、設計・開発を担当します。</p></li>
+            <li><b>三富</b><span>AIのプロ</span><p>AI の仕組みを作る担当です。Claude を仕組みにつなぐ自動化（Claude API）の中身を作ります。</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="t-sec t-white" id="soudan">
+        <div class="t-wrap t-contact">
+          <div>
+            <h2>まずは、話を聞いてみてください</h2>
+            <p>相談は無料です。資料の用意は要りません。2営業日以内に返信します。売り込みません。</p>
+            <div class="t-line">
+              <p>LINE でも相談できます。「税理士事務所向けのページを見ました。まず話を聞きたいです」の一言だけで大丈夫です。</p>
+              <p>顧問先のお名前・帳票・マイナンバー（個人番号）・従業員やご家族の情報・個別の案件の秘密は、LINE にも送らないでください。</p>
+              <a class="t-btn t-btn-line" href={lineUrl}>LINEで相談する</a>
+            </div>
+          </div>
+          <form class="t-form" action={taxFormReady ? formAction : undefined} method="POST">
+            <h3>税理士事務所からのご相談</h3>
+            <input type="hidden" name="from_page" value="tax">
+            <div class="t-hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <label class="t-field"><span>返信先のメールアドレス<i>必須</i></span><input type="email" name="email" autocomplete="email" required></label>
+            <fieldset>
+              <legend>相談したい仕事<i>必須（複数選べる）</i></legend>
+              {taxIssues.map((issue) => (
+                <label class="t-check"><input type="checkbox" name="issues" value={issue}><span>{issue}</span></label>
+              ))}
+            </fieldset>
+            <label class="t-field"><span>お名前<small>任意</small></span><input type="text" name="name" autocomplete="name"></label>
+            <label class="t-field"><span>事務所の名前<small>任意</small></span><input type="text" name="company" autocomplete="organization"></label>
+            <label class="t-field"><span>ひとこと<small>任意</small></span><textarea name="message" rows="3" placeholder="例：まず話を聞きたいです"></textarea></label>
+            <p class="t-caution">顧問先のお名前・帳票・マイナンバー（個人番号）・従業員やご家族の情報・個別の案件の秘密は、ここに書かないでください。</p>
+            <p class="t-small">いただいた連絡先は、このご相談への返信と、日取りの調整に使います。くわしくは<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
+            <p class="t-small">相談を送っても、お申し込みにはなりません。</p>
+            <button class="t-btn t-btn-main" type={taxFormReady ? "submit" : "button"}>相談を送る →</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <Footer />
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>(".t-form");
+    if (form) {
+      // 「相談したい仕事」は1つ以上。HTML の required は1つの箱にしか効かないので、印が1つも無い間だけ1つ目に付ける
+      const boxes = [...form.querySelectorAll<HTMLInputElement>('input[name="issues"]')];
+      const sync = () => { boxes[0].required = !boxes.some((box) => box.checked); };
+      boxes.forEach((box) => box.addEventListener("change", sync));
+      sync();
+    }
+  </script>
+
+  <script>
+    // 畳みの内側へのリンクは、親の畳みも開いてから移動する。
+    const revealHash = () => {
+      let id: string;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+      const target = id && document.getElementById(id);
+      if (!target) return;
+      let parent: HTMLElement | null = target;
+      while (parent) {
+        if (parent instanceof HTMLDetailsElement) parent.open = true;
+        parent = parent.parentElement;
+      }
+      requestAnimationFrame(() => target.scrollIntoView());
+    };
+    window.addEventListener("hashchange", revealHash);
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (link && link.hash === window.location.hash) revealHash();
+    });
+    revealHash();
+  </script>
+
+  <style>
+    /* 色・文字・余白は既存の tax.css の値を使う。図の文字は縮小しない。 */
+    .t-hero-stack h1 { font-size: 32px; }
+    .t-hero-stack .t-act { background: none; border: 0; padding: 0; }
+    /* パソコンの幅も、頭の並びはスマホと同じ1列（見出し→売る物→Claude の説明→ボタンと添えの1行→見本）。社長の差し戻し2回目（番の表3331） */
+    .t-hero-stack .t-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "act" "sample"; }
+    /* 見本＝領収書1枚と一覧の1行を1組に。広い画面は横（左に領収書）、スマホは縦（上に領収書） */
+    .t-pairs { padding: 22px; }
+    .t-pairs-head, .t-pair { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .t-pair { padding: 18px 0; border-top: 1px solid var(--line); }
+    .t-pair.flag .t-row { background: var(--warn-bg); }
+    .t-sample-label { font-weight: 700; margin-bottom: 14px; }
+    /* 領収書の画は、題から払い方の行の下まで（元の画の上 300/631）を見せ、下の空白は部品の側で切る。4枚とも同じ高さ */
+    .t-receipt-crop { aspect-ratio: 440 / 300; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+    .t-receipt-crop img { display: block; width: 100%; height: auto; }
+    .t-pair-out { min-width: 0; }
+    .t-row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 3.8em 4em; gap: 8px; align-items: start; padding: 10px 6px; border-bottom: 1px solid var(--line); line-height: 1.6; }
+    .t-row-head { color: var(--muted); padding-block: 6px; }
+    .t-row .num { text-align: right; }
+    .t-row .mark { text-align: center; }
+    .t-sample .t-row .date { width: auto; white-space: nowrap; }
+    .t-row .shop, .t-sample h2, .t-node h3, .tax :is(h2, h3) { word-break: auto-phrase; }
+    .t-nowrap { white-space: nowrap; }
+    .t-callout { position: relative; margin-top: 10px; border: 1px solid var(--warn); background: var(--surface); color: var(--warn); padding: 8px; font-size: 16px; line-height: 1.6; }
+    .t-callout::before { content: ""; position: absolute; top: -6px; left: 14px; width: 10px; height: 10px; background: var(--surface); border-top: 1px solid currentColor; border-left: 1px solid currentColor; transform: rotate(45deg); }
+    /* 見本は画より先に「何をしているか」と「職員に何が残るか」を平らな字で（悠太の差し戻し 12-19・確定コピー v7） */
+    .t-sample-lead { font-size: 18px; line-height: 1.8; margin-top: 10px; max-width: 820px; }
+    .t-sample-lead-strong { font-weight: 700; }
+    .t-sample-note { margin: 0; padding: 8px 22px 0; }
+    /* 画の下の1行は1文目だけ太い字（社長ゲート3回目・番の表3425） */
+    .t-sample-key { font-weight: 400; } .t-key-lead { font-weight: 700; }
+    .t-sample > .t-fold { margin: 18px 22px 22px; }
+    .t-hero-stack .t-sample-notes { columns: auto; }
+    .t-fold { border-top: 1px solid var(--line); margin-top: 28px; }
+    .t-fold + .t-fold { margin-top: 0; }
+    .t-fold > summary { padding: 14px 0; min-height: 44px; color: var(--accent); cursor: pointer; font-weight: 700; }
+    .t-fold-body { padding: 14px 0 22px; }
+    .t-fold-body dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
+    .t-fold-body dt { font-weight: 700; }
+    .t-fold-body dd { margin: 0; max-width: 820px; }
+    .t-diagram { margin: 28px 0; font-size: 16px; }
+    .t-flow { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); align-items: stretch; gap: 8px; }
+    .t-node { min-width: 0; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--accent); background: var(--surface); overflow-wrap: anywhere; }
+    .t-arrow { width: 28px; height: 28px; align-self: center; color: var(--accent); }
+    .t-flow-four { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); }
+    .t-flow-four .t-node { display: grid; align-items: center; font-weight: 700; text-align: center; }
+    .t-work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .t-work { padding: 22px; border: 1px solid var(--line); background: var(--surface); }
+    .t-status { display: inline-block; padding: 4px 10px; margin-bottom: 14px; background: var(--accent); color: var(--surface); font-weight: 700; }
+    .t-status-consult { background: var(--warn-bg); color: var(--warn); }
+    .tax .t-costs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0; font-size: 16px; }
+    .tax .t-costs li { margin: 0; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); }
+    @media (max-width: 860px) {
+      .t-hero-stack h1 { font-size: 24px; }
+      .t-pairs { padding: 16px; }
+      .t-pairs-head, .t-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .t-sample > .t-fold { margin-inline: 16px; } .t-sample-note { padding-inline: 16px; }
+      /* スマホの見本の並び＝濃紺の箱→一覧の4行を1つの表（吹き出しは行のすぐ下）→画の下の1行→領収書4枚→注記→畳み。字は同じ・並びだけを CSS で替える（社長ゲート3回目・番の表3425） */
+      .t-sample { display: flex; flex-direction: column; counter-reset: kit-rcpt kit-row; }
+      .t-pairs, .t-pairs-head, .t-pairs-head > div, .t-pair { display: contents; }
+      .t-sample > figcaption { order: 1; }
+      .t-pairs-head > div > .t-sample-label { order: 2; margin: 16px 16px 8px; }
+      .t-row-head { order: 3; margin-inline: 16px; }
+      .t-pair-out { order: 4; margin-inline: 16px; }
+      .t-sample-key { order: 5; }
+      .t-pairs-head > .t-sample-label { order: 6; margin: 24px 16px 8px; }
+      .t-receipt-crop { order: 7; margin: 0 16px 12px; position: relative; }
+      .t-sample-note { order: 8; }
+      .t-sample > .t-fold { order: 9; }
+      .t-receipt-crop::before { counter-increment: kit-rcpt; content: counter(kit-rcpt); position: absolute; top: 6px; left: 6px; z-index: 1; min-width: 1.6em; padding: 0 4px; background: var(--head); color: #fff; font-weight: 700; text-align: center; line-height: 1.6; }
+      .t-pair-out .t-row .shop::before { counter-increment: kit-row; content: counter(kit-row); display: inline-block; min-width: 1.6em; margin-right: 6px; padding: 0 4px; background: var(--head); color: #fff; font-weight: 700; text-align: center; line-height: 1.6; }
+      /* スマホは店の名前を1段目に1行で置き、2段目に日付・金額・印（店の名前を語の途中で折らない） */
+      .t-row { grid-template-columns: 4.2em minmax(0, 1fr) 3.8em 4em; grid-template-areas: "shop shop shop shop" "date . num mark"; gap: 2px 6px; padding-inline: 4px; }
+      .t-row > :nth-child(1) { grid-area: date; } .t-row > :nth-child(2) { grid-area: shop; } .t-row > :nth-child(3) { grid-area: num; } .t-row > :nth-child(4) { grid-area: mark; }
+      .t-row .mark b { padding-inline: 3px; }
+      .t-callout { padding: 4px; }
+      .t-flow, .t-flow-four, .t-work-grid { grid-template-columns: minmax(0, 1fr); }
+      .t-arrow { justify-self: center; transform: rotate(90deg); }
+      .t-node, .t-work { padding: 18px; }
+      .tax .t-costs { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</Layout>
