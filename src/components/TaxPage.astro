@@ -45,7 +45,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
             <figcaption>
               <h2>領収書の整理の見本</h2>
               <p class="t-sample-lead">領収書を入れると、AI が日付・店・金額を読み取って一覧にし、確かめてほしい行に「要確認」の印を付けます。</p>
-              <p class="t-sample-lead t-sample-lead-strong">今まで1枚ずつ打ち込んでいた所は、AI が先に一覧にします。職員の方には、その一覧を元の領収書と見比べ、違う所を直す仕事が残ります。</p>
+              <p class="t-sample-lead t-sample-lead-strong">今まで1枚ずつ打ち込んでいた所は、AI が先に一覧にします。職員の方には、その一覧と元の領収書の見比べと直し、枚数や重複の確かめが残ります。</p>
               <p class="t-small">架空の資料です。店の名前も架空で、実在の店とは関係ありません。</p>
             </figcaption>
             <div class="t-pairs">
@@ -53,7 +53,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
               <div class="t-pairs-head">
                 <p class="t-sample-label">AI に入れた領収書（12枚のうち4枚）</p>
                 <div>
-                  <p class="t-sample-label">AI が作った一覧（12行のうち4行）</p>
+                  <p class="t-sample-label">AI が作った一覧（4行を抜き出し）</p>
                   <div class="t-row t-row-head"><span>日付</span><span>店</span><span class="num">金額</span><span class="mark">印</span></div>
                 </div>
               </div>
@@ -65,7 +65,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
                       <span class="date">{row.date}</span><span class="shop">{row.shop}</span><span class="num">{row.amount}</span>
                       <span class="mark">{row.check ? <b>要確認</b> : null}</span>
                     </div>
-                    {index === 1 && <p class="t-callout">上の行と、日付・店・金額が同じです。二重に入れていないかを確かめる印です（インボイスの登録番号は2枚で違います）。</p>}
+                    {index === 1 && <p class="t-callout">上の行と、日付・店・金額が同じです。二重に入れていないかを確かめる印です。ただ、インボイスの登録番号は2枚で違うので、本当に二重かは元の領収書で確かめます。</p>}
                     {index === 3 && <p class="t-callout">払い方（現金・カードなど）が書かれていません。何で払ったかを確かめる印です。</p>}
                   </div>
                 </div>
@@ -160,7 +160,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
               <h3>初期設定で残る物</h3>
               <ul>
                 <li>事務所のパソコンの中の Claude の決まりの紙（事務所の事・決まり・呼び名の対応）</li>
-                <li>職員の方のパソコンの Claude の設定（そのパソコンで Claude に頼める仕事と、頼めない仕事）</li>
+                <li>職員の方のパソコンの Claude の設定（そのパソコンで Claude に頼める仕事と、Claude を止める所）</li>
                 <li>顧問先への同意の紙のひな形（弁護士の確認は受けていません）</li>
               </ul>
             </div>
