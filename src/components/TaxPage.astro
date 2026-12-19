@@ -83,14 +83,14 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
       </section>
       <section class="t-sec t-white" id="yakuwari">
         <div class="t-wrap">
-          <h2>AI・職員の方・税理士の先生で、持つ所を分けます</h2>
+          <h2>AI・職員の方・税理士の先生で、受け持つ仕事を分けます</h2>
           <div class="t-diagram t-flow" id="diagram-1"><div class="t-node"><h3>AI が先にする</h3><ul><li>読み取り</li><li>一覧にする</li><li>迷う物に印</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>職員の方が確かめる</h3><ul><li>元の資料と見比べる</li><li>枚数と重複</li><li>顧問先と月の取り違え</li></ul></div><svg class="t-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M3 14h21m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="t-node"><h3>税理士の先生が判断する</h3><ul><li>科目と税区分</li><li>顧問先に説明する前の承認</li></ul></div></div>
           <p>職員の方が判断に迷った物は、その場で止めて税理士の先生に戻します。AI に決めさせません。</p>
           <p>かかる時間は、領収書の枚数と今のやり方で変わります。ご自身の事務所の場合は、相談の中でお話しします。</p>
           <a class="t-btn t-btn-line" href="#soudan">自分の事務所の場合を相談で聞く →</a>
-          <details class="t-fold"><summary>くわしく見る（照らす所と、先生が判断する所の全部）</summary><div class="t-fold-body"><div class="t-role" id="terasu">
-            <h3>職員の方が、元の資料と照らす所</h3>
-            <p>照らす時（たとえば会計ソフトに登録する前）と、照らし方は、導入の時に事務所と決めます。照らしていただく所は次のとおりです。</p>
+          <details class="t-fold"><summary>くわしく見る（職員の方が確かめる所と、先生が判断する所の全部）</summary><div class="t-fold-body"><div class="t-role" id="terasu">
+            <h3>職員の方が、元の資料と見比べて確かめる所</h3>
+            <p>確かめる時（たとえば会計ソフトに登録する前）と、確かめ方は、導入の時に事務所と決めます。確かめていただく所は次のとおりです。</p>
             <ul>
               <li>一覧の行と、元の領収書。印の無い行も見ます。</li>
               <li>元の資料の枚数と、一覧の行の数。同じ領収書が2回入っていないか。</li>
@@ -160,7 +160,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
               <h3>初期設定で残る物</h3>
               <ul>
                 <li>事務所のパソコンの中の Claude の決まりの紙（事務所の事・決まり・呼び名の対応）</li>
-                <li>職員の方が使うパソコンの Claude の設定（その席で頼める仕事と、止める所）</li>
+                <li>職員の方のパソコンの Claude の設定（その方が Claude に頼める仕事と、Claude が手を止めて人に戻す所）</li>
                 <li>顧問先への同意の紙のひな形（弁護士の確認は受けていません）</li>
               </ul>
             </div>
@@ -189,7 +189,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
           <p>額は、事務所の仕事と人数を伺ってからお伝えします。</p>
           <a class="t-btn t-btn-line" href="#soudan">自分の事務所の場合を相談で聞く →</a>
           <details class="t-fold"><summary>くわしく見る（よくある質問）</summary><div class="t-fold-body"><dl class="t-faq">
-            <div><dt>今の会計ソフトのままで使えますか。</dt><dd>登録の支援は、マネーフォワードで通しています。ほかの会計ソフトは、ご相談の時に伺います。</dd></div>
+            <div><dt>今の会計ソフトのままで使えますか。</dt><dd>会計ソフトへの登録の支援は、マネーフォワードで提供しています。ほかの会計ソフトは、ご相談の時に伺います。</dd></div>
             <div><dt>顧問先への説明の紙はありますか。</dt><dd>同意書とお知らせのひな形があります。弁護士の確認は受けていませんので、事務所で確かめてからお使いください。</dd></div>
           </dl></div></details>
         </div>
@@ -201,7 +201,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
           <ul class="t-people">
             <li><b>中芝 悠太</b><span>営業／現場代表</span></li>
             <li><b>陰山</b><span>エンジニア</span><p>導入するAIサービスやシステムの技術面を検討し、設計・開発を担当します。</p></li>
-            <li><b>三富</b><span>AIのプロ</span><p>AI処理の実装担当。Claude APIを使った自動化の中身を組みます。</p></li>
+            <li><b>三富</b><span>AIのプロ</span><p>AI の仕組みを作る担当です。Claude を使った自動化の中身を作ります。</p></li>
           </ul>
         </div>
       </section>
