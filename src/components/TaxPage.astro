@@ -65,7 +65,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
                       <span class="date">{row.date}</span><span class="shop">{row.shop}</span><span class="num">{row.amount}</span>
                       <span class="mark">{row.check ? <b>要確認</b> : null}</span>
                     </div>
-                    {index === 1 && <p class="t-callout">上の行と、日付・店・金額が同じです。二重に入れていないかを確かめる印です。ただ、インボイスの登録番号は2枚で違うので、本当に二重かは元の領収書で確かめます。</p>}
+                    {index === 1 && <p class="t-callout">上の行と、日付・店・金額が同じです。二重に入れていないかを確かめる印です。ただ、<span class="t-nowrap">インボイスの</span>登録番号は2枚で違うので、本当に二重かは元の<span class="t-nowrap">領収書</span>で確かめます。</p>}
                     {index === 3 && <p class="t-callout">払い方（現金・カードなど）が書かれていません。何で払ったかを確かめる印です。</p>}
                   </div>
                 </div>
