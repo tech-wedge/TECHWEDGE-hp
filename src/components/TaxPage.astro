@@ -71,7 +71,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
                 </div>
               ))}
             </div>
-            <p class="t-sample-key">職員の方は、印の無い行も元の領収書と見比べます。印が無くても、AI が読み違えている事があるからです。枚数と重複も確かめます。</p>
+            <p class="t-sample-key">職員の方は、印の無い行も元の領収書と見比べます。上の3行目のように、日付が読めていなくても印が付かない事があるからです。枚数と重複も確かめます。</p>
             <details class="t-fold"><summary>くわしく見る（見本について）</summary><div class="t-fold-body"><ol class="t-sample-notes">
               <li>架空の領収書12枚を AI に通して出来た一覧から、4行を抜き出しました。一覧は12列あり、ここでは日付・店・金額・印の4列だけにしています。印の欄は「要確認」かどうかだけを出し、訳は下に一部を抜き出しました。</li>
               <li>要確認の訳（一覧に AI が書いた言葉から抜き出し）：「二重かもしれない。登録番号は2枚で違う」「払い方が書かれていない」</li>
