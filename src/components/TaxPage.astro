@@ -256,29 +256,31 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
   </script>
 
   <script>
-    // 見本：スマホの幅だけ、一覧の行を押すとその行の領収書が開く。初めは2行目だけ開ける。スクリプトが動かない時は、全部開いたまま読める（社長の決め・番の表3788）
+    // 見本：一覧の行を押すと、元の領収書が開く。スマホはその行のすぐ下に開け閉め、パソコンは右に1枚だけ出して入れ替え。初めは2行目。スクリプトが動かない時は、全部開いたまま読める（社長の決め・番の表3788・3814）
     const sample = document.querySelector<HTMLElement>(".t-sample");
     if (sample) {
       const narrow = window.matchMedia("(max-width: 860px)");
       const pairs = [...sample.querySelectorAll<HTMLElement>(".t-pair")].map((pair, index) => ({
         pair, index, row: pair.querySelector<HTMLElement>(".t-row")!, receipt: pair.querySelector<HTMLElement>(".t-receipt-crop")!, open: index === 1,
       }));
+      let selected = 1;
       const draw = () => {
-        sample.classList.toggle("is-toggle", narrow.matches);
-        for (const { pair, row, receipt, open } of pairs) {
-          pair.classList.toggle("is-closed", narrow.matches && !open);
-          if (narrow.matches) {
-            row.setAttribute("role", "button");
-            row.setAttribute("tabindex", "0");
-            row.setAttribute("aria-expanded", String(open));
-            row.setAttribute("aria-controls", receipt.id);
-          } else {
-            ["role", "tabindex", "aria-expanded", "aria-controls"].forEach((name) => row.removeAttribute(name));
-          }
+        for (const { pair, row, index, open } of pairs) {
+          const shown = narrow.matches ? open : index === selected;
+          pair.classList.toggle("is-closed", !shown);
+          row.setAttribute("aria-expanded", String(shown));
         }
       };
+      sample.classList.add("is-toggle");
       for (const item of pairs) {
-        const flip = () => { if (narrow.matches) { item.open = !item.open; draw(); } };
+        const flip = () => {
+          if (narrow.matches) item.open = !item.open;
+          else selected = item.index;
+          draw();
+        };
+        item.row.setAttribute("role", "button");
+        item.row.setAttribute("tabindex", "0");
+        item.row.setAttribute("aria-controls", item.receipt.id);
         item.row.addEventListener("click", flip);
         item.row.addEventListener("keydown", (event) => {
           if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flip(); }
@@ -364,6 +366,29 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
     .t-status-consult { background: var(--warn-bg); color: var(--warn); }
     .tax .t-costs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0; font-size: 16px; }
     .tax .t-costs li { margin: 0; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); }
+    /* パソコンの見本＝左に4行を詰めた一覧、右に選んだ行の領収書1枚。スクリプトが動かない時は、上の「1組ずつ横に並べる形」のまま全部出る（社長の決め・番の表3814） */
+    @media (min-width: 861px) {
+      .t-sample.is-toggle { counter-reset: kit-row; container-type: inline-size; --rcpt: 41cqw; }
+      .is-toggle .t-pairs { position: relative; margin: 22px; padding: 0 calc(var(--rcpt) + 28px) 0 0; }
+      .is-toggle .t-pairs-head, .is-toggle .t-pair { display: block; padding: 0; border-top: 0; }
+      .is-toggle .t-pairs-head > .t-sample-label { position: absolute; top: 0; right: 0; width: var(--rcpt); }
+      .is-toggle .t-sample-label { margin-bottom: 8px; }
+      .is-toggle .t-sample-hint { display: block; margin: 0 0 4px; }
+      .is-toggle .t-pair { counter-increment: kit-row; }
+      .is-toggle .t-receipt-crop { position: absolute; top: 40px; right: 0; width: var(--rcpt); }
+      .is-toggle .is-closed .t-receipt-crop { display: none; }
+      .is-toggle .t-row { position: relative; grid-template-columns: 4.6em minmax(0, 1fr) 3.8em 4em; padding-right: 30px; }
+      .is-toggle .t-pair .t-row { cursor: pointer; }
+      .is-toggle .t-receipt-crop::before, .is-toggle .t-pair .shop::before { content: counter(kit-row); min-width: 1.6em; padding: 0 4px; background: var(--head); color: #fff; font-weight: 700; text-align: center; line-height: 1.6; }
+      .is-toggle .t-receipt-crop::before { position: absolute; top: 8px; left: 8px; z-index: 1; }
+      .is-toggle .t-pair .shop::before { display: inline-block; margin-right: 6px; }
+      .is-toggle .t-pair .t-row::after { content: ""; position: absolute; top: 50%; right: 12px; width: 9px; height: 9px; margin-top: -5px; border-right: 2px solid var(--accent); border-top: 2px solid var(--accent); transform: rotate(45deg); }
+      .is-toggle .t-pair:not(.is-closed) .t-row { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .is-toggle .t-pair .t-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .is-toggle .t-callout { margin-bottom: 10px; word-break: auto-phrase; text-wrap: balance; }
+    }
+    @media (min-width: 861px) and (max-width: 1099px) { .t-sample.is-toggle { --rcpt: max(32cqw, 276px); } .is-toggle .t-receipt-crop::before { top: 0; left: 0; font-size: 13px; } }
+    @media (min-width: 861px) and (max-width: 980px) { .is-toggle .t-row { font-size: 13px; grid-template-columns: 4.6em minmax(0, 1fr) 3.8em 66px; } }
     @media (max-width: 860px) {
       .t-hero-stack h1 { font-size: 24px; }
       .t-pairs { padding: 16px; }
