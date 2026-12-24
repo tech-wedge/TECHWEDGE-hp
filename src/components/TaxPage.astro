@@ -369,7 +369,7 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
     /* パソコンの見本＝左に4行を詰めた一覧、右に選んだ行の領収書1枚。スクリプトが動かない時は、上の「1組ずつ横に並べる形」のまま全部出る（社長の決め・番の表3814） */
     @media (min-width: 861px) {
       .t-sample.is-toggle { counter-reset: kit-row; container-type: inline-size; --rcpt: 41cqw; }
-      .is-toggle .t-pairs { position: relative; margin: 22px; padding: 0 calc(var(--rcpt) + 28px) 0 0; }
+      .is-toggle .t-pairs { position: relative; min-height: calc(var(--rcpt) * 0.69 + 42px); margin: 22px; padding: 0 calc(var(--rcpt) + 28px) 0 0; }
       .is-toggle .t-pairs-head, .is-toggle .t-pair { display: block; padding: 0; border-top: 0; }
       .is-toggle .t-pairs-head > .t-sample-label { position: absolute; top: 0; right: 0; width: var(--rcpt); }
       .is-toggle .t-sample-label { margin-bottom: 8px; }
@@ -386,6 +386,8 @@ import { jobs, sampleRows, taxFormReady, taxIssues } from "../data/tax";
       .is-toggle .t-pair:not(.is-closed) .t-row { outline: 2px solid var(--accent); outline-offset: -2px; }
       .is-toggle .t-pair .t-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       .is-toggle .t-callout { margin-bottom: 10px; word-break: auto-phrase; text-wrap: balance; }
+      .is-toggle .is-closed .t-callout { display: none; }
+      .is-toggle .t-sample-key { word-break: auto-phrase; }
     }
     @media (min-width: 861px) and (max-width: 1099px) { .t-sample.is-toggle { --rcpt: max(32cqw, 276px); } .is-toggle .t-receipt-crop::before { top: 0; left: 0; font-size: 13px; } }
     @media (min-width: 861px) and (max-width: 980px) { .is-toggle .t-row { font-size: 13px; grid-template-columns: 4.6em minmax(0, 1fr) 3.8em 66px; } }
