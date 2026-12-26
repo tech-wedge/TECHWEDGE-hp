@@ -1,7 +1,7 @@
 // 税理士向けの頁（/tax）の欄と表。文の正本は確定コピー（税理士向けの頁 案 v4・2026-12-14）。ここで文を作らない。
 
 /** 受け口 v5（お名前が任意・税理士向けの自動の返信）を本番に入れて、届く事を確かめたら true にする。false の間は、送るボタンが送信のボタンにならない（JavaScript が動かなくても送られない） */
-export const taxFormReady = false;
+export const taxFormReady = true;
 
 export const sampleRows = [
   { date: "10/15", shop: "ガソリンスタンド なにわ", amount: "5,650", check: false, img: "/tax/receipt_007.png" },
