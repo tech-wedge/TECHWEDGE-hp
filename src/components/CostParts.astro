@@ -1,0 +1,29 @@
+---
+// 費用の決まり方（額は出さない）。相談の頁と建設業の頁で共通。字の正本は確定コピー。
+const parts = [
+  { name: "導入費用", when: "はじめに" },
+  { name: "月額サポート", when: "毎月" },
+  { name: "AI ツール利用料", when: "かかる場合あり" },
+];
+---
+<div class="cost rv">
+  <h3>AI 導入の費用は、この3つです</h3>
+  <ul>
+    {parts.map((part) => <li><b>{part.name}</b><span>{part.when}</span></li>)}
+  </ul>
+  <p>額は、業務と人数を伺ってからお見積もりします。</p>
+</div>
+<style>
+  .cost{max-width:840px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg0);padding:22px}
+  .cost h3{font-size:17px;font-weight:700;line-height:1.5}
+  .cost ul{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .cost li{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg1);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+  .cost li b{white-space:nowrap;font-size:15px;color:var(--ink)}
+  .cost li span,.cost p{font-size:14px;color:var(--sub);line-height:1.8}
+  .cost p{margin-top:12px;word-break:auto-phrase}
+  @media (max-width:560px){
+    .cost ul{grid-template-columns:1fr;gap:8px}
+    .cost li{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px}
+    .cost li span{text-align:right}
+  }
+</style>
