@@ -1,0 +1,26 @@
+---
+// 見積書1件の前と後（自社・体感の目安・2026-11-15 に聞き取り）。表の形と数は /mitsumori-jidoka の比較表と同じ。
+---
+<figure class="est rv">
+  <figcaption>自社の見積書づくり（1件の例）</figcaption>
+  <table class="spec-table spec-compare">
+    <thead><tr><th>以前</th><th>今</th></tr></thead>
+    <tbody><tr>
+      <td><span class="est-v">15〜30<small>分</small></span>会計ソフトで作る</td>
+      <td class="now"><span class="est-v"><small>約</small>1<small>分</small>＋<small>約</small>5<small>分</small></span>AI のたたき台<br class="sp">＋人の直し</td>
+    </tr></tbody>
+  </table>
+  <p>体感の目安です。案件によって変わります。</p>
+</figure>
+<style>
+  .est{margin:22px 0 0;max-width:580px}
+  .est figcaption{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .est th{padding:6px 14px}
+  .est td{width:50%;padding:8px 14px;vertical-align:top;color:var(--sub);line-height:1.6}
+  .est-v{display:block;font-family:var(--mono);font-weight:700;font-size:24px;line-height:1.4;color:var(--ink);letter-spacing:-.03em;white-space:nowrap}
+  .est-v small{font-family:var(--sans);font-size:14px;letter-spacing:0;color:var(--ink)}
+  .now .est-v{color:var(--laser)}
+  .est p{font-size:14px;color:var(--sub);line-height:1.7;margin-top:6px}
+  .sp{display:none}
+  @media (max-width:560px){ .est{margin-top:14px} .sp{display:inline} }
+</style>

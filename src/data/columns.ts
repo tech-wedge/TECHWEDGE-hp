@@ -23,7 +23,7 @@ export interface Column {
 
 export const columnCategories: { key: ColumnCategory; num: string; title: string; lead?: string }[] = [
   { key: "intro", num: "01", title: "AI入門3部作", lead: "「AIって何ができるの？」から「最初の1業務」まで、3本で一気に。" },
-  { key: "howto", num: "02", title: "実測記録・ハウツー" },
+  { key: "howto", num: "02", title: "業務ごとの例・ハウツー" },
   { key: "people", num: "03", title: "人材育成・組織", lead: "社内でAIを使える人が1人もいない状態から、最初の1人が生まれるまで。" },
   { key: "ops", num: "04", title: "運用の実例", lead: "AIや自動化を入れたあとに、私たちの会社で実際に起きたことと、そこから決めたルールです。" },
 ];
@@ -56,7 +56,7 @@ export const columns: Column[] = [
   {
     slug: "jimu-jidoka-jissoku",
     title: "手作業なら月約170分（見積もり）の領収書仕分けが約20分になった記録",
-    excerpt: "建設業の事務作業をAIで自動化した、私たち自身が実際に回した結果を公開します。",
+    excerpt: "建設業の事務作業をAIで自動化した、私たち自身の例を公開します。",
     category: "howto",
     related: ["mitsumori-jidoka", "nyujo-shorui-koritsuka"],
   },
